@@ -330,6 +330,7 @@ body.is-home .topbar .mainnav button.on{color:var(--paper);background:var(--acce
 .nx-bill{position:relative;background:var(--night);color:var(--on-night);overflow:hidden;padding:112px 0 0}
 .nx-art{position:absolute;top:0;right:0;width:72%;height:80%}
 .nx-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nx-art img.portrait{inset:0 13% 0 auto;width:auto;height:100%;aspect-ratio:2/3;-webkit-mask-image:linear-gradient(90deg,transparent 0,var(--night) 24%,var(--night) 80%,transparent 100%),linear-gradient(180deg,transparent 0,var(--night) 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,var(--night) 24%,var(--night) 80%,transparent 100%),linear-gradient(180deg,transparent 0,var(--night) 22%);mask-composite:intersect}
 .nx-art img.enter{animation:nxwipe .9s cubic-bezier(.65,0,.35,1) both}
 @keyframes nxwipe{from{clip-path:inset(0 0 0 100%);opacity:.35;transform:scale(1.06)}to{clip-path:inset(0 0 0 0);opacity:1;transform:scale(1)}}
 .nx-copy.swap>*{animation:nxup .6s ease both}
@@ -413,6 +414,7 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
   .nx-bill{padding-top:60px}
   .nx-art{position:relative;top:auto;right:auto;width:100%;height:auto;aspect-ratio:4/5}
   .nx-art::after{background:linear-gradient(0deg,var(--night) 0%,var(--a-night-0) 42%)}
+  .nx-art img.portrait{inset:0;width:100%;-webkit-mask-image:none;mask-image:none}
   .nx-copy{min-height:0;margin-top:-170px;padding-bottom:4px}
   .nx-copy h1{font-size:clamp(34px,10.5vw,46px)}
   .nx-desc{font-size:16px}
@@ -678,13 +680,13 @@ var COURSES=[
  {id:"reel60",cat:"marca",img:"contenido",pos:"62% 35%",badge:"Nuevo",isNew:true,added:"Agregado hoy",price:"Incluido en la comunidad",title:"Tu historia en 60 segundos",desc:"Convierte tu historia en un reel que conecta: gancho, giro e invitación, grabado con tu celular.",modules:[
   {t:"El gancho",lessons:[["Los primeros 3 segundos","9 min","Video"],["Abre con tu “es que”","11 min","Video"]]},
   {t:"Graba y publica",lessons:[["El encuadre selfie que funciona","12 min","Video"],["Taller: graba tu primer reel","25 min","Taller"]]}]},
- {id:"esque",cat:"transformacion",img:"historia",pos:"50% 20%",badge:"Nuevo",isNew:true,added:"Agregado ayer",price:"Incluido en la comunidad",title:"¿Cuántos “es que” has vencido?",desc:"Nombra las excusas que te frenan y conviértelas en la parte más poderosa de tu historia.",modules:[
+ {id:"esque",cat:"transformacion",img:"historia",pos:"50% 32%",badge:"Nuevo",isNew:true,added:"Agregado ayer",price:"Incluido en la comunidad",title:"¿Cuántos “es que” has vencido?",desc:"Nombra las excusas que te frenan y conviértelas en la parte más poderosa de tu historia.",modules:[
   {t:"Tus “es que”",lessons:[["La lista que nadie quiere escribir","13 min","Video"],["Del obstáculo al giro","15 min","Video"]]},
   {t:"Cuéntalo",lessons:[["Ejercicio: tu historia en tres actos","20 min","Taller"],["Grabación: sesión en vivo de historias","51 min","En vivo"]]}]},
- {id:"simbolo",cat:"marca",img:"estudio",pos:"50% 16%",badge:"Nuevo",isNew:true,added:"Agregado hace 2 días",price:"Incluido en la comunidad",title:"Tu imagen, tu símbolo",desc:"Sombrero, gafas y color: cómo crear una imagen que la gente reconozca antes de leer tu nombre.",modules:[
+ {id:"simbolo",cat:"marca",img:"estudio",pos:"50% 38%",badge:"Nuevo",isNew:true,added:"Agregado hace 2 días",price:"Incluido en la comunidad",title:"Tu imagen, tu símbolo",desc:"Sombrero, gafas y color: cómo crear una imagen que la gente reconozca antes de leer tu nombre.",modules:[
   {t:"Tu uniforme visual",lessons:[["Por qué Rui usa sombrero","10 min","Video"],["Elige tu color y tu símbolo","14 min","Video"]]},
   {t:"Fotos que venden",lessons:[["Tu sesión de fotos con el celular","16 min","Taller"]]}]},
- {id:"entrevista",cat:"comunicacion",img:"impacto",pos:"50% 20%",badge:"Nuevo",isNew:true,added:"Agregado hace 3 días",price:"Incluido en la comunidad",title:"Brilla en una entrevista",desc:"Cómo contar tu historia en un podcast o un escenario sin perder la emoción ni el hilo.",modules:[
+ {id:"entrevista",cat:"comunicacion",img:"impacto",pos:"50% 32%",badge:"Nuevo",isNew:true,added:"Agregado hace 3 días",price:"Incluido en la comunidad",title:"Brilla en una entrevista",desc:"Cómo contar tu historia en un podcast o un escenario sin perder la emoción ni el hilo.",modules:[
   {t:"Antes de la entrevista",lessons:[["Tus tres mensajes clave","12 min","Video"],["Ensayo con preguntas difíciles","18 min","Taller"]]},
   {t:"Al aire",lessons:[["Emoción sin perder el hilo","14 min","Video"],["Cierra con una invitación","9 min","Video"]]}]},
  {id:"escenario",cat:"comunicacion",img:"hero",pos:"64% 30%",badge:"Estreno",isNew:true,added:"Estreno el jueves",price:"Incluido en la comunidad",title:"Tu primer escenario",desc:"Taller práctico para subir al escenario, sostener la mirada del público y cerrar con fuerza.",modules:[
@@ -764,9 +766,9 @@ var CATS={marca:'Marca personal',transformacion:'Transformación',comunicacion:'
 var BILL=[
  {c:"marca",img:"hero",pos:"62% 28%",title:'Haz <i>Rui-do</i>',coming:"Nueva temporada: tu historia es tu marca",desc:"El curso insignia de Rui Machalele: posiciónate, crea contenido, conecta con tu audiencia y convierte tu visibilidad en oportunidades. Tu competencia no es mejor que tú: solo se animó a mostrarse primero.",extra:["Zoom en vivo"],badge:"Nueva temporada",set:false},
  {c:"reel60",img:"contenido",pos:"60% 30%",coming:"Agregado hoy",badge:"Nuevo",set:true},
- {c:"esque",img:"historia",pos:"50% 16%",coming:"Agregado ayer",badge:"Nuevo",set:true},
- {c:"simbolo",img:"estudio",pos:"50% 10%",coming:"Agregado hace 2 días",badge:"Nuevo",set:false},
- {c:"entrevista",img:"impacto",pos:"50% 16%",coming:"Agregado hace 3 días",badge:"Nuevo",set:true},
+ {c:"esque",img:"historia",pos:"50% 24%",portrait:true,coming:"Agregado ayer",badge:"Nuevo",set:true},
+ {c:"simbolo",img:"estudio",pos:"50% 22%",portrait:true,coming:"Agregado hace 2 días",badge:"Nuevo",set:false},
+ {c:"entrevista",img:"impacto",pos:"50% 24%",portrait:true,coming:"Agregado hace 3 días",badge:"Nuevo",set:true},
  {c:"angeles",img:"angeles",pos:"55% 30%",coming:"Nuevo módulo el martes",badge:"Nuevo módulo",set:true}
 ];
 var bi=0,bTimer=null,bHold=false,reminded=BILL.map(function(b){return b.set});
@@ -777,10 +779,10 @@ function art(c,opts){opts=opts||{};
 }
 function renderBill(first){
   var b=BILL[bi],c=byId(b.c),img=document.getElementById('nxImg');
-  if(first||RM){img.src=IMG[b.img];img.style.objectPosition=b.pos}
+  if(first||RM){img.src=IMG[b.img];img.style.objectPosition=b.pos;img.classList.toggle('portrait',!!b.portrait)}
   else{
     var box=img.parentNode,n=document.createElement('img');
-    n.alt='';n.src=IMG[b.img];n.style.objectPosition=b.pos;n.className='enter';
+    n.alt='';n.src=IMG[b.img];n.style.objectPosition=b.pos;n.className='enter'+(b.portrait?' portrait':'');
     box.appendChild(n);
     var done=false;function fin(){if(done)return;done=true;
       while(box.firstElementChild&&box.firstElementChild!==n)box.removeChild(box.firstElementChild);
