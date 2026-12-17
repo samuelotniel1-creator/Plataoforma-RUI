@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="out">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -623,9 +623,97 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
 .radm{display:flex;gap:8px;align-items:center;margin-top:10px}
 .mvideo{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--night)}
 .mvideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* ---------- LEGADO: entrada (login) ---------- */
+html.out .topbar,html.out .statusban,html.out .view,html.out footer,html.out .bottomnav{display:none !important}
+html:not(.out) .lg{display:none}
+html.out body{padding-bottom:0;background:var(--night)}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,480px);min-height:100dvh;background:var(--night)}
+.lg-stage{position:sticky;top:0;height:100dvh;overflow:hidden;container-type:inline-size;color:var(--on-night)}
+.lg-art{position:absolute;inset:0}
+.lg-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lg-art img.enter{animation:nxwipe .9s cubic-bezier(.65,0,.35,1) both}
+.lg-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--night) 3%,var(--a-night-75) 23%,var(--a-night-0) 48%),linear-gradient(180deg,var(--a-night-55),var(--a-night-0) 22%)}
+.lg-firma{position:absolute;top:32px;left:40px;width:132px;height:auto;mix-blend-mode:screen;z-index:1}
+.lg-copy{position:absolute;left:40px;right:40px;bottom:28px;z-index:1}
+.lg-cap{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;min-height:68px}
+.lg-cap p{margin:0;font-size:18px;line-height:1.4;color:var(--on-night)}
+.lg-cap b{display:block;font-family:var(--font-display);font-size:30px;line-height:1.15;font-weight:800}
+.lg-cap p.swap{animation:nxup .5s ease both}
+.lg-pause{flex:none;background:none;border:1px solid var(--a-paper-60);color:var(--on-night);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:13.5px}
+.lg-pause:hover{background:var(--a-paper-14)}
+.lg-word{display:flex;justify-content:space-between;margin:12px -6px 0}
+.lg-word button{position:relative;background:none;border:0;padding:0 6px 14px;font-family:var(--font-display);font-weight:800;font-size:19cqi;line-height:.95;color:var(--on-night);transition:color .3s ease}
+.lg-word button:hover{color:var(--gold-bright)}
+.lg-word button[aria-pressed="true"]{color:var(--red-bright)}
+.lg-word button::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:4px;background:var(--red-bright);transform:scaleX(0);transform-origin:left center}
+.lg-word button[aria-pressed="true"]::after{transform:scaleX(1)}
+.lg.run .lg-word button[aria-pressed="true"]::after{animation:lgtick 5s linear both}
+@keyframes lgtick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.lg-stage :focus-visible{outline-color:var(--paper)}
+.lg-panel{background:var(--paper);display:flex;flex-direction:column;justify-content:center;padding:48px clamp(24px,4vw,56px)}
+.lg-panel h1{font-family:var(--font-display);font-weight:800;font-size:clamp(34px,3.4vw,46px);line-height:1.08;margin:0 0 12px;color:var(--cream)}
+.lg-lead{margin:0 0 32px;font-size:17px;line-height:1.5;color:var(--muted)}
+.lg-f{margin:0 0 20px}
+.lg-f label{display:block;font-weight:800;font-size:15px;margin:0 0 8px;color:var(--cream)}
+.lg-in{position:relative}
+.lg-f input{width:100%;min-height:54px;padding:12px 16px;border:1px solid var(--c-a08a80);border-radius:12px;background:var(--paper);color:var(--ink);font-size:17px;font-weight:600}
+.lg-f input:hover{border-color:var(--ink)}
+.lg-f input[aria-invalid="true"]{border-color:var(--bad-ink)}
+#lgPass{padding-right:104px}
+.lg-show{position:absolute;right:5px;top:5px;height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--accent);font-weight:800;font-size:14px}
+.lg-show:hover{background:var(--c-fdf0e6)}
+.lg-err{margin:0 0 16px;padding:12px 16px;border-radius:10px;background:var(--bad-bg);color:var(--bad-ink);font-weight:700;font-size:15px}
+.lg-go{width:100%;min-height:56px;font-size:17px}
+.lg-go:hover:not(:disabled){background:var(--wine-deep);border-color:var(--wine-deep)}
+.lg-forgot{margin:14px auto 0;display:block;background:none;border:0;min-height:44px;padding:8px 12px;color:var(--accent);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.lg-forgot:hover{color:var(--wine-deep)}
+.lg-note{margin:8px 0 0;padding:14px 16px;border-radius:10px;background:var(--card2);font-size:15px;line-height:1.5}
+.acct{display:flex;align-items:center;gap:14px;text-align:left;margin:0 0 20px;padding-right:50px}
+.acct h3{margin:0}
+.acct p{margin:2px 0 0;overflow-wrap:anywhere}
+.acct-go{display:flex;flex-direction:column;gap:10px}
+@media(max-width:900px){
+  .lg{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .lg-stage{position:relative;height:43svh;min-height:320px}
+  .lg-firma{top:18px;left:20px;width:96px}
+  .lg-copy{left:20px;right:20px;bottom:16px}
+  .lg-cap{min-height:54px}
+  .lg-cap p{font-size:15px}.lg-cap b{font-size:22px}
+  .lg-word{margin:8px -2px 0}.lg-word button{padding:0 2px 10px;font-size:18cqi}
+  .lg-panel{justify-content:flex-start;padding:32px 20px 40px}
+  .lg-panel form,.lg-panel h1,.lg-lead,.lg-note{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+  .lg-lead{margin-bottom:24px}
+}
+@media(max-height:760px) and (min-width:901px){.lg-panel{padding-top:28px;padding-bottom:28px}.lg-lead{margin-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.lg-art img.enter,.lg-cap p.swap,.lg.run .lg-word button[aria-pressed="true"]::after{animation:none}.lg-word button{transition:none}}
 </style>
+<script>try{if(JSON.parse(localStorage.getItem("legado-session")).role)document.documentElement.classList.remove("out")}catch(e){}</script>
 </head>
 <body class="is-home">
+
+<!-- ============ ENTRADA ============ -->
+<section class="lg" id="login" aria-label="Entrar a LEGADO">
+  <div class="lg-stage">
+    <div class="lg-art" id="lgArt"><img src="data:," alt=""></div>
+    <img class="lg-firma" id="lgFirma" src="data:," alt="Rui Machalele">
+    <div class="lg-copy">
+      <div class="lg-cap"><p id="lgCap"><b>Liderazgo</b>Vence tus “es que”.</p><button type="button" class="lg-pause" id="lgPause">Pausar</button></div>
+      <div class="lg-word" id="lgWord" role="group" aria-label="LEGADO: los seis pilares de la academia"></div>
+    </div>
+  </div>
+  <div class="lg-panel">
+    <h1>Entra a tu Legado</h1>
+    <p class="lg-lead">Tus cursos, tus mentorías y tu comunidad, en un solo lugar.</p>
+    <form id="lgForm" novalidate>
+      <div class="lg-f"><label for="lgMail">Correo</label><input id="lgMail" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required aria-describedby="lgErr"></div>
+      <div class="lg-f"><label for="lgPass">Contraseña</label><div class="lg-in"><input id="lgPass" name="password" type="password" autocomplete="current-password" required aria-describedby="lgErr"><button type="button" class="lg-show" id="lgShow" aria-pressed="false" aria-controls="lgPass">Mostrar</button></div></div>
+      <p class="lg-err" id="lgErr" role="alert" hidden></p>
+      <button class="btn btn-play lg-go" id="lgGo" type="submit">Entrar</button>
+      <button type="button" class="lg-forgot" id="lgForgot" aria-expanded="false" aria-controls="lgNote">Olvidé mi contraseña</button>
+    </form>
+    <p class="lg-note" id="lgNote" role="status" hidden>Pídele al equipo de LEGADO que te la cambie: escríbeles por el mismo medio por el que recibiste tu acceso.</p>
+  </div>
+</section>
 
 <header class="topbar" id="topbar"><div class="wrap topbar-in">
   <a class="logo" href="#" data-nav="home">LEGADO</a>
@@ -639,7 +727,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
   </nav>
   <div class="top-right">
     <label class="searchbox"><svg class="i-ic" style="width:18px;height:18px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="topSearch" type="search" placeholder="Buscar cursos…" aria-label="Buscar cursos"></label>
-    <button class="levelchip" id="roleChip" aria-label="Cambiar entre vista de miembro y de administrador"><span class="avatar sm">TÚ</span><span class="lvl-txt">Nivel 3, 480 pts</span></button>
+    <button class="levelchip" id="roleChip" aria-label="Tu cuenta"><span class="avatar sm">TÚ</span><span class="lvl-txt">Nivel 3, 480 pts</span></button>
   </div>
 </div></header>
 <div class="statusban" id="statusBanner" role="status" hidden></div>
@@ -824,7 +912,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
 
 <footer><div class="wrap">
   <p style="margin:0 0 6px"><strong style="font-family:var(--font-display);font-size:17px;color:var(--cream)">LEGADO</strong>, la plataforma de Rui Machalele. Conecta. Aprende. Crece.</p>
-  <p style="margin:0">Prototipo interactivo de plataforma (estilo Skool + streaming) construido como propuesta para la academia de Rui Machalele. Los cursos son el temario propuesto para la academia LEGADO, pendiente de que Rui lo valide; las personas y publicaciones son de muestra. Mientras no haya inicio de sesión, los cambios se guardan solo en este navegador.</p>
+  <p style="margin:0">Prototipo interactivo de plataforma (estilo Skool + streaming) construido como propuesta para la academia de Rui Machalele. Los cursos son el temario propuesto para la academia LEGADO, pendiente de que Rui lo valide; las personas y publicaciones son de muestra. Mientras no esté conectada la base de datos, los cambios se guardan solo en este navegador.</p>
 </div></footer>
 
 <nav class="bottomnav" aria-label="Navegación móvil">

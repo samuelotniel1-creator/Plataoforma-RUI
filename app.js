@@ -150,7 +150,13 @@ function save(){
 /* ================= accesos ================= */
 const member = id => S.members.find(m => m.id === id);
 const me = () => member(S.me) || S.members[0];
-const isAdmin = () => S.role === 'admin';
+/* sesión: la revisa /api/login. Provisional hasta conectar Supabase: protege la vista, no los datos */
+const SKEY = 'legado-session', TITLE = document.title;
+let session = null;
+try { session = JSON.parse(localStorage.getItem(SKEY)); } catch (e) {}
+if (!session || !session.role) session = null;
+if (!session || session.role !== 'admin') S.role = 'miembro';
+const isAdmin = () => !!session && session.role === 'admin' && S.role === 'admin';
 function canSee(c){
   if (isAdmin()) return true;
   const m = me(); if (!m || m.status !== 'activo') return false;
@@ -218,14 +224,72 @@ function renderRole(){
   } else ban.hidden = true;
 }
 $('#roleChip').addEventListener('click', () => {
-  const adm = isAdmin();
-  openModal('<h3>Cambiar de vista</h3><p class="muted">Mientras no haya inicio de sesión real, este botón te deja probar la plataforma como miembro o como administrador.</p><div class="role-pick"><button class="btn ' + (!adm ? 'btn-play' : 'btn-glass') + '" data-role="miembro">Ver como miembro</button><button class="btn ' + (adm ? 'btn-play' : 'btn-glass') + '" data-role="admin">Ver como administrador</button></div>' + (adm ? '<p style="margin:16px 0 0"><button class="btn btn-ghost2 sm" data-nav="admin" data-close>Abrir el panel de administración</button></p>' : ''));
+  if (!session) return;
+  const boss = session.role === 'admin', adm = isAdmin();
+  openModal('<div class="acct"><span class="avatar lg">' + (boss ? 'AD' : 'TÚ') + '</span><div><h3>' + (boss ? 'Administrador' : 'Tu cuenta') + '</h3><p class="muted">' + esc(session.email) + '</p></div></div><div class="acct-go">' +
+    (adm ? '<button class="btn btn-play" data-nav="admin" data-close>Abrir el panel de administración</button>' : '') +
+    (boss ? '<button class="btn btn-glass" data-role="' + (adm ? 'miembro' : 'admin') + '">' + (adm ? 'Ver la plataforma como miembro' : 'Volver a la vista de administrador') + '</button>' : '') +
+    '<button class="btn btn-ghost2" id="logoutBtn">Cerrar sesión</button></div>');
+  $('#logoutBtn').addEventListener('click', logout);
 });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-role]'); if (!b) return;
+  const b = e.target.closest('[data-role]'); if (!b || !session || session.role !== 'admin') return;
   S.role = b.getAttribute('data-role'); save(); closeModal(); renderAll();
-  toast(isAdmin() ? 'Modo administrador: puedes editar cursos, miembros y la comunidad' : 'Estás viendo la plataforma como miembro');
+  toast(isAdmin() ? 'Modo administrador' : 'Así ve la plataforma un miembro');
   if (!isAdmin() && currentView === 'admin') showView('home');
+});
+
+/* ================= entrada: login y portada viva ================= */
+function logout(){
+  try { localStorage.removeItem(SKEY); } catch (e) {}
+  session = null; S.role = 'miembro'; editMode = false; save(); closeModal(); showView('home');
+  document.documentElement.classList.add('out'); document.title = 'Entra a Legado'; Entry.start(); $('#lgMail').focus();
+}
+const Entry = (function(){
+  const P = [['L','historia','50% 18%','Vence tus “es que”.'],['E','comunica','50% 30%','Comunícate con confianza.'],['G','invictus','50% 40%','Conecta con tu audiencia.'],['A','estudio','50% 42%','Tu historia es tu marca.'],['D','contenido','20% 35%','Contenido que hace Rui-do.'],['O','impacto','50% 18%','Convierte tu visibilidad en oportunidades.']];
+  const root = $('#login'), art = $('#lgArt'), word = $('#lgWord'), pause = $('#lgPause');
+  let k = 0, t = null, stop = RM;
+  $('#lgFirma').src = IMG.firma;
+  word.innerHTML = P.map((p, n) => '<button type="button" data-pl="' + n + '" aria-pressed="false" aria-label="' + p[0] + ', ' + PILARES[p[0]] + '">' + p[0] + '</button>').join('');
+  function show(n, first){
+    k = n; const p = P[n];
+    $$('button', word).forEach((b, x) => b.setAttribute('aria-pressed', String(x === n)));
+    const cap = $('#lgCap'); cap.innerHTML = '<b>' + PILARES[p[0]] + '</b>' + p[3];
+    const img = document.createElement('img'); img.alt = ''; img.src = IMG[p[1]]; img.style.objectPosition = p[2];
+    if (first || RM) { art.replaceChildren(img); return; }
+    cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    img.className = 'enter'; art.appendChild(img);
+    setTimeout(() => { while (art.firstElementChild !== img && art.contains(img)) art.firstElementChild.remove(); img.classList.remove('enter'); }, 950);
+  }
+  function run(){
+    clearTimeout(t); const go = !stop && !session; root.classList.toggle('run', go);
+    pause.textContent = stop ? 'Reanudar' : 'Pausar';
+    if (go) t = setTimeout(() => { if (!document.hidden) show((k + 1) % P.length); run(); }, 5000);
+  }
+  word.addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (!b) return; stop = true; if (+b.dataset.pl !== k) show(+b.dataset.pl); run(); });
+  pause.addEventListener('click', () => { stop = !stop; run(); });
+  return {start(){ show(0, true); run(); }, end(){ clearTimeout(t); root.classList.remove('run'); }};
+})();
+$('#lgShow').addEventListener('click', function(){ const on = $('#lgPass').type === 'password'; $('#lgPass').type = on ? 'text' : 'password'; this.textContent = on ? 'Ocultar' : 'Mostrar'; this.setAttribute('aria-pressed', String(on)); });
+$('#lgForgot').addEventListener('click', function(){ const n = $('#lgNote'); n.hidden = !n.hidden; this.setAttribute('aria-expanded', String(!n.hidden)); });
+$('#lgForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const mail = $('#lgMail'), pass = $('#lgPass'), err = $('#lgErr'), go = $('#lgGo');
+  const fail = (msg, f) => { err.textContent = msg; err.hidden = false; [mail, pass].forEach(x => x.setAttribute('aria-invalid', String(!f || x === f))); (f || pass).focus(); };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) return fail('Escribe tu correo completo, por ejemplo nombre@correo.com.', mail);
+  if (!pass.value) return fail('Escribe tu contraseña.', pass);
+  err.hidden = true; [mail, pass].forEach(x => x.removeAttribute('aria-invalid')); go.disabled = true; go.textContent = 'Entrando…';
+  try {
+    const r = await fetch('/api/login', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({email:mail.value.trim(), password:pass.value})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { fail(j.error || 'No se pudo entrar. Vuelve a intentarlo en un momento.'); return; }
+    session = {id:j.id, role:j.role, email:mail.value.trim().toLowerCase()};
+    try { localStorage.setItem(SKEY, JSON.stringify(session)); } catch (x) {}
+    S.role = j.role === 'admin' ? 'admin' : 'miembro'; save();
+    e.target.reset(); pass.type = 'password'; $('#lgShow').textContent = 'Mostrar'; $('#lgShow').setAttribute('aria-pressed', 'false'); $('#lgNote').hidden = true;
+    Entry.end(); document.documentElement.classList.remove('out'); document.title = TITLE; renderAll(); showView('home'); schedule(); $('#topbar .logo').focus({preventScroll:true});
+  } catch (x) { fail('No hay conexión con LEGADO. Revisa tu internet y vuelve a intentarlo.', mail); [mail, pass].forEach(f => f.removeAttribute('aria-invalid')); }
+  finally { go.disabled = false; go.textContent = 'Entrar'; }
 });
 
 /* ================= portadas ================= */
@@ -566,7 +630,7 @@ function adminMembers(){
       '<tr><td><div class="mcell"><span class="avatar sm">' + esc(initials(m.n)) + '</span><span><b>' + esc(m.n) + '</b><span>' + esc(m.email) + '</span></span></div></td><td>' + esc(m.wa) + '</td><td><span class="st st-' + m.status + '">' + STATUS[m.status] + '</span></td><td>' + accessTxt(m) + (m.role === 'admin' ? '<br><span class="muted">Administrador</span>' : '') + '</td><td>' + fmtDate(m.since) + '</td><td class="acts"><button class="btn btn-ghost2 sm" data-medit="' + m.id + '">Editar</button>' +
       (m.status === 'baja' ? '<button class="btn btn-ghost2 sm" data-mstat="' + m.id + ':activo">Reactivar</button>' : '<button class="btn btn-ghost2 sm danger" data-mstat="' + m.id + ':baja">Dar de baja</button>') + '</td></tr>').join('') + '</tbody></table></div>'
       : '<p class="empty-row">Ningún miembro coincide con la búsqueda.</p>') +
-    '<p class="muted">Con “Ver como miembro” puedes probar qué ve la cuenta de prueba “Tú” cuando cambias su estado o sus accesos.</p>';
+    '<p class="muted">La cuenta “Tú” es la del usuario de prueba: si cambias aquí su estado o sus accesos, lo ves al elegir “Ver la plataforma como miembro” en tu cuenta.</p>';
 }
 function memberForm(m){
   const isNew = !m; m = m || {n:'', email:'', wa:'', status:'activo', access:'all', role:'miembro'};
@@ -613,7 +677,7 @@ function adminData(){
 $('#adminBody').addEventListener('input', e => { if (e.target.id === 'mSearch') { mQuery = e.target.value.toLowerCase().trim(); const pos = e.target.selectionStart; renderAdmin(); const s = $('#mSearch'); s.focus(); s.setSelectionRange(pos, pos); } });
 $('#adminBody').addEventListener('change', e => {
   if (e.target.id === 'mStatus') { mStatus = e.target.value; renderAdmin(); }
-  if (e.target.id === 'dImport' && e.target.files[0]) { const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d.v !== 1 || !d.courses) throw 0; S = d; save(); renderAll(); toast('Respaldo cargado'); } catch (x) { toast('Ese archivo no es un respaldo de LEGADO'); } }; r.readAsText(e.target.files[0]); }
+  if (e.target.id === 'dImport' && e.target.files[0]) { const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d.v !== 1 || !d.courses) throw 0; S = d; S.role = 'admin'; save(); renderAll(); toast('Respaldo cargado'); } catch (x) { toast('Ese archivo no es un respaldo de LEGADO'); } }; r.readAsText(e.target.files[0]); }
 });
 $('#adminBody').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -626,7 +690,7 @@ $('#adminBody').addEventListener('click', e => {
   }
   else if (b.id === 'bSave') { S.bunny.libraryId = $('#bLib').value.trim(); const k = $('#bKey').value.trim(); if (k) sessionStorage.setItem('legado-admin-key', k); else sessionStorage.removeItem('legado-admin-key'); save(); renderAdmin(); toast('Ajustes de Bunny guardados'); }
   else if (b.id === 'dExport') download('respaldo-legado.json', JSON.stringify(S), 'application/json');
-  else if (b.id === 'dReset') { if (!confirm('¿Restablecer todo a los datos de prueba? Se pierden los cambios hechos en este navegador.')) return; S = seedState(); save(); renderAll(); toast('Datos de prueba restablecidos'); }
+  else if (b.id === 'dReset') { if (!confirm('¿Restablecer todo a los datos de prueba? Se pierden los cambios hechos en este navegador.')) return; S = seedState(); S.role = 'admin'; save(); renderAll(); toast('Datos de prueba restablecidos'); }
 });
 function download(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 
@@ -830,5 +894,6 @@ function renderAll(){
 }
 function fitMembers(){ const l = $('#membersLayout'); if (!l) return; const w = window.innerWidth; l.style.gridTemplateColumns = w < 860 ? '1fr' : '1fr 1.2fr'; $('#memberGrid').style.gridTemplateColumns = w < 640 ? 'repeat(2,1fr)' : 'repeat(3,1fr)'; }
 window.addEventListener('resize', fitMembers); fitMembers();
+if (!session) { document.title = 'Entra a Legado'; Entry.start(); }
 renderAll(); schedule(); tick(); setInterval(tick, 1000); checkApi();
 })();
