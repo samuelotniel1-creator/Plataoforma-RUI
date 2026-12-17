@@ -65,7 +65,7 @@ Consejo: grabar por módulo, no por lección suelta. Al terminar cada módulo, r
   - El curso de bienvenida usa `00` como letra: `00-01-01-bienvenido-a-tu-legado.mp4`.
 - En Bunny Stream: una colección por curso (00, L, E, G, A, D, O). El título visible en la plataforma es el título de la lección; el nombre de archivo es solo para ordenar.
 - Guardar siempre el archivo original editado fuera de Bunny (disco o nube del equipo).
-- Las repeticiones de mentorías van en otra colección: `MENTORIAS`, con nombre `MENT-AAAA-MM-DD-dia-tema.mp4` (por ejemplo `MENT-2027-01-11-lunes-estrategia.mp4`).
+- Las repeticiones de mentorías van en otra colección: `MENTORIAS`, con nombre `MENT-AAAA-MM-DD-dia-tema.mp4` (por ejemplo `MENT-2027-01-11-lunes-primer-paso.mp4`).
 
 ---
 
@@ -98,9 +98,9 @@ Material: Plan LEGADO de 90 días (`00-plan-legado-90-dias.pdf`).
 - Duración: 4 min · Tipo: Video · Archivo: `00-01-03-las-mentorias-en-vivo.mp4`
 - Objetivo: que el alumno sepa a qué mentoría ir y cómo prepararse.
 - Puntos clave:
-  - Lunes 7:00 PM: estrategia y marca (cursos L, G y A, y plan de 90 días).
-  - Miércoles 8:00 PM: escenario y contenido (cursos E y D), con revisión en vivo de videos.
-  - Viernes 7:00 PM: oportunidades (curso O), ofertas y silla caliente.
+  - Lunes 7:00 PM: Primer Paso, bienvenida y onboarding (plan de 90 días y meta de la semana).
+  - Miércoles 8:00 PM: Ángeles Terrenales, la masterclass de Rui.
+  - Viernes 7:00 PM: taller Haz que Suceda, donde se practica lo del miércoles, con revisión en vivo de reels, discursos y ofertas.
   - Horario CDMX; si no puede llegar, la repetición queda en la plataforma.
   - Llegar con una pregunta concreta o un avance para revisar.
 - Cierre: apuntar las tres mentorías en su calendario.
@@ -203,7 +203,7 @@ Material: Cuaderno L: Liderazgo (`L-cuaderno-liderazgo.pdf`). Mentoría de apoyo
 ---
 
 ### E · Escenario: comunícate con confianza
-Material: Cuaderno E: Escenario (`E-cuaderno-escenario.pdf`). Mentoría de apoyo: miércoles 8:00 PM.
+Material: Cuaderno E: Escenario (`E-cuaderno-escenario.pdf`). Mentoría de apoyo: viernes 7:00 PM (taller Haz que Suceda).
 
 **E-01-01 · El miedo no eres tú**
 - Duración: 11 min · Tipo: Video · Archivo: `E-01-01-el-miedo-no-eres-tu.mp4`
@@ -233,7 +233,7 @@ Material: Cuaderno E: Escenario (`E-cuaderno-escenario.pdf`). Mentoría de apoyo
   - Estructura mínima: quién soy, de dónde vengo, qué quiero compartir.
   - Grabar sin editar: lo importante es romper la primera barrera.
   - Cómo dar y recibir comentarios en la comunidad con respeto.
-- Cierre: subir el video a la comunidad y llevarlo a la mentoría del miércoles.
+- Cierre: subir el video a la comunidad y llevarlo al taller del viernes.
 
 **E-02-01 · Tu voz no es lo que suena, es lo que mueve**
 - Duración: 12 min · Tipo: Video · Archivo: `E-02-01-tu-voz-no-es-lo-que-suena-es-lo-que-mueve.mp4`
@@ -293,7 +293,7 @@ Material: Cuaderno E: Escenario (`E-cuaderno-escenario.pdf`). Mentoría de apoyo
   - Escribir con la estructura de 3 actos, la apertura y el cierre elegidos.
   - Ensayar tres veces: leyendo, con notas y sin notas.
   - Grabar en horizontal, de cuerpo medio, con voz y pausas trabajadas.
-- Cierre: subirlo a la comunidad; se revisa en la mentoría del miércoles.
+- Cierre: subirlo a la comunidad; se revisa en el taller del viernes.
 
 ---
 
@@ -468,7 +468,7 @@ Material: Cuaderno A: Autenticidad (`A-cuaderno-autenticidad.pdf`). Mentoría de
 ---
 
 ### D · Difusión: contenido que hace Rui-do
-Material: Cuaderno D: Difusión (`D-cuaderno-difusion.pdf`). Mentoría de apoyo: miércoles 8:00 PM.
+Material: Cuaderno D: Difusión (`D-cuaderno-difusion.pdf`). Mentoría de apoyo: viernes 7:00 PM (taller Haz que Suceda).
 
 **D-01-01 · Tu historia en 30 ideas**
 - Duración: 12 min · Tipo: Video · Archivo: `D-01-01-tu-historia-en-30-ideas.mp4`
@@ -518,7 +518,7 @@ Material: Cuaderno D: Difusión (`D-cuaderno-difusion.pdf`). Mentoría de apoyo:
   - Ensayar dos veces y grabar sin buscar perfección.
   - Al publicar: repetir el gancho en el texto y pedir una sola cosa.
   - Responder los primeros comentarios en persona.
-- Cierre: compartir el reel en la comunidad y llevarlo a la mentoría del miércoles.
+- Cierre: compartir el reel en la comunidad y llevarlo al taller del viernes.
 
 **D-03-01 · Tu calendario de 30 días**
 - Duración: 14 min · Tipo: Video · Archivo: `D-03-01-tu-calendario-de-30-dias.mp4`
@@ -643,9 +643,9 @@ Las tres se hacen por Zoom, en hora del centro de México (CDMX). Se graban en l
 
 | Día | Hora | Mentoría | Foco |
 |---|---|---|---|
-| Lunes | 7:00 PM | Mentoría LEGADO: estrategia y marca | Revisión de avances de la semana, dudas de los cursos L, G y A, y el plan de 90 días |
-| Miércoles | 8:00 PM | Mentoría LEGADO: escenario y contenido | Revisión en vivo de reels, discursos y presentaciones de los miembros (cursos E y D) |
-| Viernes | 7:00 PM | Mentoría LEGADO: oportunidades | Ofertas, embudos, ventas y casos de la comunidad en silla caliente (curso O) |
+| Lunes | 7:00 PM | Primer Paso: bienvenida LEGADO | Bienvenida y onboarding: comunidad, recorrido por la plataforma, plan de 90 días y meta de la semana |
+| Miércoles | 8:00 PM | Ángeles Terrenales: masterclass con Rui | Rui enseña en vivo con micrófonos abiertos |
+| Viernes | 7:00 PM | Taller Haz que Suceda | Práctica de lo visto el miércoles: reels, discursos, ofertas y silla caliente |
 
 Recomendaciones:
 - Activar la grabación en la nube al empezar y avisar a los asistentes que la sesión se graba.

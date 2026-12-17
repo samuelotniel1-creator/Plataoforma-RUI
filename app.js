@@ -53,7 +53,7 @@ const RX = Object.fromEntries(REACTIONS.map(r => [r.k, r]));
 const PILARES = {L:'Liderazgo', E:'Escenario', G:'Gente', A:'Autenticidad', D:'Difusión', O:'Oportunidades'};
 const CURRICULUM = [
  {id:'inicio',letra:'',img:'marca',pos:'60% 35%',title:'Empieza aquí: bienvenido a LEGADO',desc:'Tu primera hora en la academia: quién es Rui, cómo funciona LEGADO, las mentorías en vivo y tu plan de 90 días.',material:{file:'00-plan-legado-90-dias.pdf',name:'Plan LEGADO de 90 días'},modules:[
-  {t:'Bienvenida',lessons:[['Bienvenido a tu Legado','6 min','Video','Rui cuenta su historia en cinco minutos (Mozambique, los “es que”, México) y por qué creó LEGADO.'],['Cómo usar la plataforma','5 min','Video','Recorrido por el aula, los en vivos, la comunidad y dónde descargar los materiales.'],['Las mentorías en vivo','4 min','Video','Lunes y viernes 7:00 PM, miércoles 8:00 PM (CDMX): qué pasa en cada una y cómo prepararte.'],['Taller: tu plan LEGADO de 90 días','15 min','Taller','Llena el plan de 90 días: tu meta, tus tres hábitos y tu ruta por los seis pilares.']]}]},
+  {t:'Bienvenida',lessons:[['Bienvenido a tu Legado','6 min','Video','Rui cuenta su historia en cinco minutos (Mozambique, los “es que”, México) y por qué creó LEGADO.'],['Cómo usar la plataforma','5 min','Video','Recorrido por el aula, los en vivos, la comunidad y dónde descargar los materiales.'],['Las mentorías en vivo','4 min','Video','Primer Paso los lunes 7:00 PM, la masterclass de Rui los miércoles 8:00 PM y el taller Haz que Suceda los viernes 7:00 PM (CDMX).'],['Taller: tu plan LEGADO de 90 días','15 min','Taller','Llena el plan de 90 días: tu meta, tus tres hábitos y tu ruta por los seis pilares.']]}]},
  {id:'liderazgo',letra:'L',img:'historia',pos:'50% 32%',title:'Liderazgo: vence tus “es que”',desc:'Liderarte a ti primero: nombra tus excusas, decide y construye la disciplina que sostiene tu marca.',material:{file:'L-cuaderno-liderazgo.pdf',name:'Cuaderno L: Liderazgo'},modules:[
   {t:'Tus “es que”',lessons:[['¿Cuántos “es que” has vencido?','10 min','Video','La pregunta eje de Rui y los obstáculos que él venció: visas, racismo, dos años sin trabajo.'],['Del obstáculo a la decisión','12 min','Video','Cómo un “es que” se convierte en la parte más poderosa de tu historia.'],['Taller: inventario de tus “es que”','15 min','Taller','Escribe tus excusas, de dónde vienen y cuál vas a vencer primero.']]},
   {t:'Disciplina',lessons:[['Ideas × disciplina × oportunidades','12 min','Video','La fórmula de Rui: sin disciplina, las ideas no llegan a oportunidades.'],['Tu hora de Rui-do: hábitos diarios','10 min','Video','Un bloque diario de 60 minutos para tu marca, aunque tengas otro trabajo.'],['Tu círculo: quién te sostiene','9 min','Video','Las personas que te impulsan y cómo pedir apoyo sin pena.']]},
@@ -61,7 +61,7 @@ const CURRICULUM = [
  {id:'escenario',letra:'E',img:'comunica',pos:'50% 30%',title:'Escenario: comunícate con confianza',desc:'Primero los bloqueos emocionales, después la técnica: voz, cuerpo y un discurso de tres actos.',material:{file:'E-cuaderno-escenario.pdf',name:'Cuaderno E: Escenario'},modules:[
   {t:'Rompe el bloqueo',lessons:[['El miedo no eres tú','11 min','Video','De dónde viene el miedo a hablar y por qué no te define.'],['Respiración y presencia','9 min','Video','Tres ejercicios de respiración antes de hablar.'],['Taller: tu primer minuto frente a cámara','15 min','Taller','Graba un minuto presentándote, sin editar, y compártelo en la comunidad.']]},
   {t:'Tu voz y tu cuerpo',lessons:[['Tu voz no es lo que suena, es lo que mueve','12 min','Video','Volumen, ritmo y emoción: la voz al servicio del mensaje.'],['Lenguaje corporal que conecta','12 min','Video','Postura, manos, mirada y el micrófono en la mano.'],['Pausas, silencios y micrófono','10 min','Video','Cómo usar el silencio y el micrófono a tu favor.']]},
-  {t:'Tu discurso',lessons:[['Tu discurso en 3 actos','14 min','Video','Origen, obstáculo y giro: la estructura con la que Rui cuenta su historia.'],['Abre y cierra con fuerza','10 min','Video','Primeras y últimas frases que la gente recuerda.'],['Taller: graba tu discurso de 3 minutos','20 min','Taller','Escribe, ensaya y graba tu discurso; se revisa en la mentoría del miércoles.']]}]},
+  {t:'Tu discurso',lessons:[['Tu discurso en 3 actos','14 min','Video','Origen, obstáculo y giro: la estructura con la que Rui cuenta su historia.'],['Abre y cierra con fuerza','10 min','Video','Primeras y últimas frases que la gente recuerda.'],['Taller: graba tu discurso de 3 minutos','20 min','Taller','Escribe, ensaya y graba tu discurso; se revisa en el taller del viernes.']]}]},
  {id:'gente',letra:'G',img:'invictus',pos:'50% 40%',title:'Gente: conecta con tu audiencia',desc:'A quién le hablas, qué dolor nombras y cómo convertir seguidores en una comunidad que te sigue de verdad.',material:{file:'G-cuaderno-gente.pdf',name:'Cuaderno G: Gente'},modules:[
   {t:'A quién le hablas',lessons:[['Tu persona ideal no es todo el mundo','11 min','Video','Elige a una persona concreta a la que tu historia ayuda.'],['El dolor que nombras','10 min','Video','Nombrar el problema de tu gente con sus propias palabras.'],['Taller: el mapa de tu audiencia','15 min','Taller','Llena el mapa: quién es, qué le duele, qué desea y dónde está.']]},
   {t:'Conecta',lessons:[['Cercanía: responde tú mismo','9 min','Video','Por qué Rui responde comentarios y mensajes en persona.'],['Comunidad antes que audiencia','11 min','Video','Seguidores miran; una comunidad participa. Cómo pasar de uno a otro.'],['Networking que sí funciona','12 min','Video','Cómo acercarte a personas clave sin pedir favores en frío.']]},
@@ -83,10 +83,18 @@ const CURRICULUM = [
 ];
 /* mentorías en vivo: hora CDMX (UTC-6) */
 const SESSIONS = [
-  {dow:1, h:19, label:'Lunes', hora:'7:00 PM', title:'Mentoría LEGADO: estrategia y marca', foco:'Avances de la semana, dudas de los cursos L, G y A, y tu plan de 90 días.'},
-  {dow:3, h:20, label:'Miércoles', hora:'8:00 PM', title:'Mentoría LEGADO: escenario y contenido', foco:'Revisión en vivo de reels, discursos y presentaciones de los miembros.'},
-  {dow:5, h:19, label:'Viernes', hora:'7:00 PM', title:'Mentoría LEGADO: oportunidades', foco:'Ofertas, embudos, ventas y casos de la comunidad en silla caliente.'},
+  {dow:1, h:19, label:'Lunes', hora:'7:00 PM', short:'Primer Paso', img:'hero', pos:'60% 30%', title:'Primer Paso: bienvenida LEGADO', foco:'La bienvenida de la semana: conoces a la comunidad, recorres la plataforma, arrancas tu plan de 90 días y fijas tu meta de la semana.', llevar:'Tu plan de 90 días y la meta de tu semana.'},
+  {dow:3, h:20, label:'Miércoles', hora:'8:00 PM', short:'Ángeles Terrenales', img:'angeles', pos:'center', title:'Ángeles Terrenales: masterclass con Rui', foco:'Rui enseña en vivo con micrófonos abiertos: las fuerzas invisibles que deciden por ti, cómo reconocer a tus ángeles terrenales y cómo transformar tu mundo desde el interior.', llevar:'Tu cuaderno y una pregunta para Rui.'},
+  {dow:5, h:19, label:'Viernes', hora:'7:00 PM', short:'Haz que Suceda', img:'contenido', pos:'62% 35%', title:'Taller Haz que Suceda', foco:'Pones en práctica lo que Rui enseñó el miércoles: ejercicios en vivo, revisión de reels, discursos y ofertas, y silla caliente.', llevar:'Tu reel, tu discurso o tu oferta para trabajarlo en vivo.'},
 ];
+const sessionOf = dow => SESSIONS.find(x => x.dow === +dow) || SESSIONS[0];
+function seedReplays(){
+  return [
+    {id:'r3', dow:1, date:'2026-12-14', title:'Recorrido por LEGADO y tu plan de 90 días', video:''},
+    {id:'r2', dow:5, date:'2026-12-11', title:'Escribe tu historia en 10 líneas', video:''},
+    {id:'r1', dow:3, date:'2026-12-09', title:'Las fuerzas invisibles que deciden por ti', video:''},
+  ];
+}
 
 /* ================= estado ================= */
 const KEY = 'legado-v1';
@@ -125,11 +133,14 @@ function seedState(){
   ];
   const done = {};
   ['inicio-0-0','inicio-0-1','inicio-0-2','inicio-0-3','liderazgo-0-0','liderazgo-0-1','liderazgo-0-2','liderazgo-1-0','escenario-0-0'].forEach(k => done[k] = true);
-  return {v:1, courses, members, posts, done, me:'tu', role:'miembro', bunny:{libraryId:''}, reminded:{}};
+  return {v:1, courses, members, posts, done, me:'tu', role:'miembro', bunny:{libraryId:''}, reminded:{}, replays:seedReplays()};
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) } catch (e) { S = null }
 if (!S || S.v !== 1) S = seedState();
+if (!S.replays) S.replays = seedReplays();
+(function(){ const t = S.courses && S.courses.find(c => c.id === 'escenario'); const l = t && lessonsOfRaw(t).find(x => /se revisa en la mentoría del miércoles/.test(x.desc || '')); if (l) l.desc = l.desc.replace('mentoría del miércoles', 'taller del viernes'); })();
+function lessonsOfRaw(c){ return c.modules.reduce((a, m) => a.concat(m.lessons), []); }
 let saveWarned = false;
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -307,7 +318,7 @@ function renderHome(){
   const next = S.courses.filter(c => pctOf(c) === 0 && cont.indexOf(c) < 0);
   $('#rowForYou').innerHTML = (next.length ? next : S.courses).map(c => '<button class="nxc" data-open-course="' + c.id + '">' + art(c, {badge:c.extra ? 'Extra' : '', locked:!canSee(c)}) + '<span class="cap"><b>' + esc(pillarName(c)) + '</b>' + esc(c.modules.length + ' módulos') + '</span></button>').join('');
   const ns = nextSession();
-  $('#rowLive').innerHTML = SESSIONS.map(s => '<button class="nxc" data-nav="envivo">' + art({title:s.label + ' ' + s.hora, img:s.dow === 3 ? 'comunica' : (s.dow === 1 ? 'hero' : 'impacto'), pos:'center', letra:'L'}, {badge:s === ns.s ? 'Próxima' : 'En vivo'}) + '<span class="cap"><b>' + esc(s.title) + '</b>' + s.label + ', ' + s.hora + ' CDMX, por Zoom</span></button>').join('');
+  $('#rowLive').innerHTML = SESSIONS.map(s => '<button class="nxc" data-nav="envivo">' + art({title:s.short, img:s.img, pos:s.pos, letra:'L'}, {badge:s === ns.s ? 'Próxima' : 'En vivo'}) + '<span class="cap"><b>' + esc(s.title) + '</b>' + s.label + ', ' + s.hora + ' CDMX, por Zoom</span></button>').join('');
   renderHomeComm();
 }
 function renderHomeComm(){
@@ -450,7 +461,7 @@ function bindEditor(c){
       persist('Guardado');
     } else if (t.matches('[data-mt]')) { c.modules[+t.getAttribute('data-mt')].t = t.value; persist('Guardado'); }
     else if (t.matches('[data-lf]')) { const L = lesAt(t); L.x[t.getAttribute('data-lf')] = t.value.trim(); persist('Guardado'); }
-    else if (t.matches('[data-vup]')) { const L = lesAt(t); if (t.files[0]) uploadVideo(t.files[0], L.x, L.w, c); }
+    else if (t.matches('[data-vup]')) { const L = lesAt(t); if (t.files[0]) uploadVideo(t.files[0], (c.letra ? c.letra + ' - ' : '') + L.x.t, L.w).then(id => { if (id) { L.x.video = id; save(); renderCourse(); } }); }
   }
   function onClick(e){
     const b = e.target.closest('button'); if (!b) return;
@@ -497,27 +508,28 @@ function loadTus(){
   if (window.tus) return Promise.resolve(window.tus);
   return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js'; s.onload = () => res(window.tus); s.onerror = () => rej(new Error('No se pudo cargar el cargador de videos')); document.head.appendChild(s); });
 }
-async function uploadVideo(file, les, wrap, c){
+async function uploadVideo(file, title, wrap){
   if (!apiOk) { toast('Para subir videos desde aquí, configura Bunny en Vercel (ver Admin, Bunny Stream). Mientras, sube el video en Bunny y pega su ID.'); return; }
-  if (!adminKey()) { toast('Escribe la clave de administrador en Admin, Bunny Stream'); showView('admin'); adminTab = 'bunny'; renderAdmin(); return; }
+  if (!adminKey()) { closeModal(); toast('Escribe la clave de administrador en Admin, Bunny Stream'); adminTab = 'bunny'; showView('admin'); return; }
   const bar = wrap.querySelector('.upbar'), fill = bar.querySelector('i'), lbl = bar.querySelector('span');
   bar.hidden = false; lbl.textContent = 'Preparando…';
   try {
-    const sig = await api('create', {body:{title:(c.letra ? c.letra + ' · ' : '') + les.t}});
+    const sig = await api('create', {body:{title}});
     const tus = await loadTus();
     await new Promise((res, rej) => {
       const up = new tus.Upload(file, {
         endpoint:'https://video.bunnycdn.com/tusupload', retryDelays:[0, 3000, 5000, 10000, 20000],
         headers:{AuthorizationSignature:sig.signature, AuthorizationExpire:String(sig.expire), VideoId:sig.videoId, LibraryId:String(sig.libraryId)},
-        metadata:{filetype:file.type, title:les.t},
+        metadata:{filetype:file.type, title},
         onError:rej, onSuccess:res,
         onProgress:(a, t) => { const p = Math.round(a / t * 100); fill.style.transform = 'scaleX(' + (p / 100) + ')'; lbl.textContent = 'Subiendo ' + p + '%'; },
       });
       up.findPreviousUploads().then(prev => { if (prev.length) up.resumeFromPreviousUpload(prev[0]); up.start(); });
     });
-    les.video = sig.videoId; if (!S.bunny.libraryId) S.bunny.libraryId = String(sig.libraryId); save();
-    toast('Video subido. Bunny lo está procesando; en unos minutos se puede ver.'); renderCourse();
-  } catch (e) { lbl.textContent = 'Error: ' + e.message; toast('No se pudo subir: ' + e.message); }
+    if (!S.bunny.libraryId) S.bunny.libraryId = String(sig.libraryId); save();
+    lbl.textContent = 'Listo'; toast('Video subido. Bunny lo está procesando; en unos minutos se puede ver.');
+    return sig.videoId;
+  } catch (e) { lbl.textContent = 'Error: ' + e.message; toast('No se pudo subir: ' + e.message); return null; }
 }
 async function pickFromLibrary(les){
   if (!apiOk) { toast('La biblioteca se consulta cuando Bunny está configurado en Vercel. Mientras, usa “Pegar ID de Bunny”.'); return; }
@@ -736,24 +748,68 @@ function nextSession(){
   });
   best.live = now >= best.t; best.diff = best.t - now; return best;
 }
+let repFilter = 'all';
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+function lastDateOf(dow){ const now = cdmxNow(); for (let i = 0; i < 8; i++) { const d = new Date(now); d.setDate(d.getDate() - i); if (d.getDay() === +dow) { const s = sessionOf(dow), t = new Date(d); t.setHours(s.h, 0, 0, 0); if (t <= now) return ymd(d); } } return ymd(now); }
+function lastSession(){ let best = null; SESSIONS.forEach(s => { const d = lastDateOf(s.dow); if (!best || d > best.date) best = {dow:s.dow, date:d}; }); return best; }
+const dayDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('es-MX', {weekday:'long', day:'numeric', month:'short', year:'numeric'});
 function renderLive(){
-  const ns = nextSession();
+  const ns = nextSession(), adm = isAdmin();
   $('#liveTitle').textContent = ns.s.title;
   $('#liveWhen').textContent = ns.s.label + ', ' + ns.s.hora + ' (hora CDMX), por Zoom. ' + ns.s.foco;
-  $('#sched').innerHTML = SESSIONS.map(s => '<div class="scard' + (s === ns.s ? ' next' : '') + '"><div class="when">' + s.label + ', ' + s.hora + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.foco) + '</p><button class="btn ' + (s === ns.s ? 'btn-zoom' : 'btn-ghost2') + ' sm" data-remind>' + (s === ns.s ? 'Anotarme' : 'Recordarme') + '</button></div>').join('');
+  $('#sched').innerHTML = SESSIONS.map(s => '<div class="scard' + (s === ns.s ? ' next' : '') + '"><span class="simg"><img src="' + IMG[s.img] + '" style="object-position:' + s.pos + '" alt=""><span class="art-b">' + (s === ns.s ? 'Próxima' : esc(s.label)) + '</span></span><div class="when">' + s.label + ', ' + s.hora + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.foco) + '</p><p class="llevar"><b>Qué llevar:</b> ' + esc(s.llevar) + '</p><button class="btn ' + (s === ns.s ? 'btn-zoom' : 'btn-ghost2') + ' sm" data-remind>' + (s === ns.s ? 'Anotarme' : 'Recordarme') + '</button></div>').join('');
   $('#homeLiveTitle').textContent = ns.s.label + ', ' + ns.s.hora + ' CDMX';
   $('#homeLiveDesc').textContent = ns.s.title + ', por Zoom.';
   $('#commLive').innerHTML = '<p style="margin:0 0 4px"><strong>' + ns.s.label + ', ' + ns.s.hora + ' CDMX</strong></p><p class="muted sm" style="margin:0 0 13px">' + esc(ns.s.title) + ', por Zoom.</p>';
-  const reps = [['Mentoría del lunes: tu plan de 90 días', 'hero'], ['Mentoría del miércoles: revisión de reels', 'contenido'], ['Mentoría del viernes: tu primera oferta', 'impacto']];
-  $('#rowReplays').innerHTML = reps.map(r => '<button class="nxc" data-replay>' + art({title:r[0], img:r[1], pos:'center', letra:'L'}, {badge:'Repetición'}) + '<span class="cap"><b>' + esc(r[0]) + '</b>La grabación se publica aquí al terminar</span></button>').join('');
+  $('#repAdminBar').hidden = !adm;
+  $('#repChips').innerHTML = [['all', 'Todas']].concat(SESSIONS.map(s => [String(s.dow), s.short])).map(c => '<button class="chip" data-repf="' + c[0] + '" aria-pressed="' + (repFilter === c[0]) + '">' + esc(c[1]) + '</button>').join('');
+  const list = S.replays.filter(r => repFilter === 'all' || String(r.dow) === repFilter).sort((a, b) => b.date < a.date ? -1 : b.date > a.date ? 1 : 0);
+  $('#rowReplays').innerHTML = list.length ? list.map(r => { const s = sessionOf(r.dow);
+    return '<div class="rcard"><button class="nxc" data-replay="' + r.id + '">' + art({title:r.title || s.title, img:s.img, pos:s.pos, letra:'L'}, {badge:s.short}) + '<span class="cap"><b>' + esc(dayDate(r.date).replace(/^./, c => c.toUpperCase())) + '</b>' + (r.video ? 'Ver la grabación' : 'Grabación pendiente de subir') + '</span></button>' +
+      (adm ? '<div class="radm"><button class="btn btn-ghost2 sm" data-redit="' + r.id + '">' + SV.edit + ' Editar</button><button class="ibtn danger" data-rdel="' + r.id + '" aria-label="Eliminar grabación">' + SV.trash + '</button></div>' : '') + '</div>'; }).join('')
+    : '<p class="empty-row">Todavía no hay grabaciones de esta mentoría.</p>';
 }
+$('#repChips').addEventListener('click', e => { const b = e.target.closest('[data-repf]'); if (!b) return; repFilter = b.getAttribute('data-repf'); renderLive(); });
+function replayForm(r){
+  const isNew = !r; r = r || Object.assign({title:'', video:''}, lastSession());
+  openModal('<h3>' + (isNew ? 'Agregar grabación' : 'Editar grabación') + '</h3><form id="rForm" novalidate><div class="fgrid">' +
+    '<label>Mentoría<select name="dow">' + SESSIONS.map(s => '<option value="' + s.dow + '"' + (+r.dow === s.dow ? ' selected' : '') + '>' + esc(s.label + ': ' + s.short) + '</option>').join('') + '</select></label>' +
+    '<label>Fecha<input type="date" name="date" value="' + esc(r.date) + '" required></label>' +
+    '<label class="full">Tema de la sesión<input name="title" value="' + esc(r.title) + '" placeholder="Ej. Cómo reconocer a tus ángeles terrenales" autocomplete="off"></label>' +
+    '<label class="full">ID del video en Bunny Stream<input name="video" value="' + esc(r.video) + '" placeholder="Se llena solo si subes el archivo aquí" autocomplete="off"></label></div>' +
+    '<div class="cta-row"><label class="btn btn-glass sm filebtn">' + SV.upload + ' Subir grabación<input type="file" accept="video/*" id="rFile" hidden></label></div><div class="upbar" hidden><i></i><span></span></div>' +
+    '<p class="muted sm">La grabación de Zoom se descarga como MP4 y se sube aquí; Bunny la procesa en unos minutos.</p>' +
+    '<p class="ferr" id="rErr" role="alert"></p><div class="cta-row"><button class="btn btn-play" type="submit">' + (isNew ? 'Agregar' : 'Guardar') + '</button></div></form>', true);
+  const f = $('#rForm');
+  if (isNew) f.dow.addEventListener('change', () => { f.date.value = lastDateOf(f.dow.value); });
+  $('#rFile').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const s = sessionOf(f.dow.value); uploadVideo(file, 'MENT ' + f.date.value + ' ' + s.short, f).then(id => { if (id) f.video.value = id; }); });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.date.value) { $('#rErr').textContent = 'Elige la fecha de la mentoría.'; f.date.focus(); return; }
+    const vals = {dow:+f.dow.value, date:f.date.value, title:f.title.value.trim(), video:f.video.value.trim()};
+    if (isNew) S.replays.push(Object.assign({id:uid('r')}, vals)); else Object.assign(S.replays.find(x => x.id === r.id), vals);
+    save(); closeModal(); renderLive(); toast(isNew ? 'Grabación agregada' : 'Cambios guardados');
+  });
+}
+$('#addReplayBtn').addEventListener('click', () => replayForm());
+$('#rowReplays').addEventListener('click', e => {
+  const ed = e.target.closest('[data-redit]'), dl = e.target.closest('[data-rdel]'), op = e.target.closest('[data-replay]');
+  if (ed) replayForm(S.replays.find(x => x.id === ed.getAttribute('data-redit')));
+  else if (dl) { const r = S.replays.find(x => x.id === dl.getAttribute('data-rdel')); if (!confirm('¿Eliminar esta grabación de la lista? El video sigue en Bunny.')) return; S.replays.splice(S.replays.indexOf(r), 1); save(); renderLive(); toast('Grabación eliminada'); }
+  else if (op) {
+    const r = S.replays.find(x => x.id === op.getAttribute('data-replay')), s = sessionOf(r.dow), lib = bunnyLib();
+    if (!isAdmin() && me().status !== 'activo') { openModal('<h3>' + SV.lock + ' Grabación solo para miembros activos</h3><p class="muted">Cuando tu membresía esté activa otra vez, vuelves a ver todas las mentorías.</p><button class="btn btn-play" data-close>Entendido</button>'); return; }
+    const head = '<h3>' + esc(r.title || s.title) + '</h3><p class="muted">' + esc(s.title) + ', ' + esc(dayDate(r.date)) + '.</p>';
+    if (r.video && lib) openModal(head + '<div class="mvideo"><iframe src="https://player.mediadelivery.net/embed/' + encodeURIComponent(lib) + '/' + encodeURIComponent(r.video) + '?autoplay=true&responsive=true" title="' + esc(r.title || s.title) + '" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>', true);
+    else openModal(head + '<p class="muted">' + (r.video ? 'El video ya está en Bunny; falta poner el ID de la biblioteca en Admin, Bunny Stream.' : 'El equipo sube la grabación de Zoom aquí al terminar la sesión.') + '</p><button class="btn btn-play" data-close>Entendido</button>', true);
+  }
+});
 document.addEventListener('click', e => {
   if (e.target.closest('[data-remind]')) toast('Listo: te avisamos antes de la mentoría');
-  if (e.target.closest('[data-replay]')) openModal('<h3>Repeticiones de las mentorías</h3><p class="muted">Cada mentoría se graba en Zoom y el equipo la sube a Bunny Stream. Aparece aquí al día siguiente para quien no pudo entrar.</p><button class="btn btn-play" data-close>Entendido</button>');
 });
 $('#zoomBtn').addEventListener('click', () => {
   const ns = nextSession();
-  openModal('<h3>' + esc(ns.s.title) + '</h3><p class="muted">' + ns.s.label + ' ' + ns.s.hora + ' (CDMX) con Rui Machalele. En la plataforma real, este botón abre la sala de Zoom con un toque, sin buscar enlaces en mensajes.</p><p class="muted">El enlace se activa 15 minutos antes y la grabación queda en repeticiones.</p><button class="btn btn-zoom" data-close style="width:100%">Entendido</button>');
+  openModal('<h3>' + esc(ns.s.title) + '</h3><p class="muted">' + ns.s.label + ' ' + ns.s.hora + ' (CDMX) con Rui Machalele. En la plataforma real, este botón abre la sala de Zoom con un toque, sin buscar enlaces en mensajes.</p><p class="muted">El enlace se activa 15 minutos antes y la grabación queda en Mentorías.</p><button class="btn btn-zoom" data-close style="width:100%">Entendido</button>');
 });
 $('#remindBtn').addEventListener('click', () => toast('Listo: te avisamos antes de la mentoría'));
 function tick(){

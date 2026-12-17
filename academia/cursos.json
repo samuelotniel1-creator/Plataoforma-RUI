@@ -1,9 +1,9 @@
 {
   "_nota": "Temario base de la academia LEGADO. Es una propuesta de trabajo para grabar: Rui la valida y ajusta antes de publicarla. Duraciones = objetivo de grabación. Los materiales viven en /materiales/.",
   "mentorias": [
-    { "dia": "Lunes", "hora": "7:00 PM", "zona": "CDMX", "titulo": "Mentoría LEGADO: estrategia y marca", "foco": "Revisión de avances de la semana, dudas de los cursos L, G y A, y tu plan de 90 días." },
-    { "dia": "Miércoles", "hora": "8:00 PM", "zona": "CDMX", "titulo": "Mentoría LEGADO: escenario y contenido", "foco": "Revisión en vivo de reels, discursos y presentaciones de los miembros (cursos E y D)." },
-    { "dia": "Viernes", "hora": "7:00 PM", "zona": "CDMX", "titulo": "Mentoría LEGADO: oportunidades", "foco": "Ofertas, embudos, ventas y casos de la comunidad en silla caliente (curso O)." }
+    { "dia": "Lunes", "hora": "7:00 PM", "zona": "CDMX", "titulo": "Primer Paso: bienvenida LEGADO", "foco": "Bienvenida y onboarding: conocer a la comunidad, recorrer la plataforma, arrancar el plan de 90 días y fijar la meta de la semana." },
+    { "dia": "Miércoles", "hora": "8:00 PM", "zona": "CDMX", "titulo": "Ángeles Terrenales: masterclass con Rui", "foco": "Rui enseña en vivo con micrófonos abiertos: las fuerzas invisibles que deciden por ti, reconocer a tus ángeles terrenales y transformar tu mundo desde el interior." },
+    { "dia": "Viernes", "hora": "7:00 PM", "zona": "CDMX", "titulo": "Taller Haz que Suceda", "foco": "Se pone en práctica lo que Rui enseñó el miércoles: ejercicios en vivo, revisión de reels, discursos y ofertas, y silla caliente." }
   ],
   "cursos": [
     {
@@ -15,7 +15,7 @@
         { "t": "Bienvenida", "lecciones": [
           ["Bienvenido a tu Legado", "6 min", "Video", "Rui cuenta su historia en cinco minutos (Mozambique, los 'es que', México) y por qué creó LEGADO."],
           ["Cómo usar la plataforma", "5 min", "Video", "Recorrido por el aula, los en vivos, la comunidad y dónde descargar los materiales."],
-          ["Las mentorías en vivo", "4 min", "Video", "Lunes y viernes 7:00 PM, miércoles 8:00 PM (CDMX): qué pasa en cada una y cómo prepararte."],
+          ["Las mentorías en vivo", "4 min", "Video", "Primer Paso los lunes 7:00 PM, la masterclass de Rui los miércoles 8:00 PM y el taller Haz que Suceda los viernes 7:00 PM (CDMX)."],
           ["Taller: tu plan LEGADO de 90 días", "15 min", "Taller", "Llena el plan de 90 días: tu meta, tus tres hábitos y tu ruta por los seis pilares."]
         ]}
       ]
@@ -61,7 +61,7 @@
         { "t": "Tu discurso", "lecciones": [
           ["Tu discurso en 3 actos", "14 min", "Video", "Origen, obstáculo y giro: la estructura con la que Rui cuenta su historia."],
           ["Abre y cierra con fuerza", "10 min", "Video", "Primeras y últimas frases que la gente recuerda."],
-          ["Taller: graba tu discurso de 3 minutos", "20 min", "Taller", "Escribe, ensaya y graba tu discurso; se revisa en la mentoría del miércoles."]
+          ["Taller: graba tu discurso de 3 minutos", "20 min", "Taller", "Escribe, ensaya y graba tu discurso; se revisa en el taller del viernes."]
         ]}
       ]
     },

@@ -610,6 +610,16 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
   .modal-card{padding:22px 18px}
 }
 @media (prefers-reduced-motion:reduce){.upbar i,.rx-pick button svg,.module-head .chev svg{transition:none}}
+.scard{overflow:hidden;display:flex;flex-direction:column}
+.scard .simg{position:relative;display:block;aspect-ratio:16/9;margin:-20px -20px 16px;overflow:hidden;background:var(--night)}
+.scard .simg img{width:100%;height:100%;object-fit:cover}
+.scard .btn{align-self:flex-start;margin-top:auto}
+.scard .llevar{font-size:13.5px;color:var(--ink)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px 18px}
+.rgrid .nxc{width:100%}
+.radm{display:flex;gap:8px;align-items:center;margin-top:10px}
+.mvideo{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--night)}
+.mvideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body class="is-home">
@@ -619,7 +629,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
   <nav class="mainnav" aria-label="Principal">
     <button data-nav="home" class="on">Inicio</button>
     <button data-nav="aula">Aula</button>
-    <button data-nav="envivo">En vivo</button>
+    <button data-nav="envivo">Mentorías</button>
     <button data-nav="comunidad">Comunidad</button>
     <button data-nav="miembros">Miembros</button>
     <button data-nav="admin" class="admin-only">Admin</button>
@@ -677,7 +687,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
     </div></div>
 
     <div class="rowsec"><div class="wrap">
-      <div class="rowhead"><h2>Mentorías en vivo</h2><span>Lunes y viernes 7:00 PM, miércoles 8:00 PM, hora CDMX</span></div>
+      <div class="rowhead"><h2>Mentorías en vivo</h2><span>Primer Paso, Ángeles Terrenales y Haz que Suceda, cada semana</span></div>
       <div class="rowwrap"><button class="arrowbtn prev" data-scroll="-1" aria-label="Anterior"><svg class="i-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="rowtrack" id="rowLive"></div>
       <button class="arrowbtn next" data-scroll="1" aria-label="Siguiente"><svg class="i-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -698,7 +708,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
             <p style="margin:0 0 4px"><strong id="homeLiveTitle">Lunes, 7:00 PM CDMX</strong></p>
             <p style="color:var(--muted);font-size:14px;margin:0 0 8px" id="homeLiveDesc">Mentoría LEGADO, por Zoom.</p>
             <p class="nx-cd">Empieza en <span id="cdMini">…</span></p>
-            <button class="btn btn-zoom" data-nav="envivo" style="width:100%;min-height:46px">Ver en vivo</button></div>
+            <button class="btn btn-zoom" data-nav="envivo" style="width:100%;min-height:46px">Ver mentorías</button></div>
         </aside>
       </div>
       <p class="sample-note">Dato de muestra: las personas, los puntos y las publicaciones son ficticios. Los cursos son el temario propuesto para LEGADO.</p>
@@ -723,7 +733,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
 
 <!-- ============ EN VIVO ============ -->
 <div class="view" id="view-envivo"><div class="wrap">
-  <div class="pagehead"><h2>En <i>vivo</i> por Zoom</h2><p class="sub">Tres mentorías por semana con Rui: lunes 7:00 PM, miércoles 8:00 PM y viernes 7:00 PM (hora CDMX). El botón de Zoom se activa cuando empieza y la grabación queda en repeticiones.</p></div>
+  <div class="pagehead"><h2>Las <i>Mentorías</i></h2><p class="sub">Tres en vivo por semana, por Zoom y en hora CDMX: Primer Paso el lunes a las 7:00 PM, la masterclass Ángeles Terrenales con Rui el miércoles a las 8:00 PM y el taller Haz que Suceda el viernes a las 7:00 PM. Aquí se guardan todas las grabaciones.</p></div>
   <section class="blk">
     <div class="livehero" style="margin-bottom:22px">
       <h3 style="font-family:var(--font-display);font-size:clamp(25px,4vw,38px);margin:10px 0 6px;color:var(--cream)" id="liveTitle">Mentoría LEGADO</h3>
@@ -737,8 +747,10 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
     </div>
     <h3 style="font-family:var(--font-display);font-size:24px;color:var(--cream);margin:6px 0 14px">Mentorías de cada semana</h3>
     <div class="sched" id="sched"></div>
-    <h3 style="font-family:var(--font-display);font-size:24px;color:var(--cream);margin:30px 0 14px">Repeticiones recientes</h3>
-    <div class="rowwrap"><div class="rowtrack" id="rowReplays" style="margin:0;padding-left:0;padding-right:0"></div></div>
+    <h3 style="font-family:var(--font-display);font-size:24px;color:var(--cream);margin:34px 0 14px">Grabaciones de las mentorías</h3>
+    <div class="adminbar" id="repAdminBar" hidden><p><b>Modo administrador.</b> Al terminar cada mentoría, descarga la grabación de Zoom y súbela aquí.</p><button class="btn btn-play sm" id="addReplayBtn">Agregar grabación</button></div>
+    <div class="chips" id="repChips" role="group" aria-label="Filtrar grabaciones"></div>
+    <div class="rgrid" id="rowReplays"></div>
   </section>
 </div></div>
 
@@ -778,7 +790,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
       </div>
       <div class="sidecard"><h3>Próximo en vivo</h3>
         <div id="commLive"></div>
-        <button class="btn btn-zoom" data-nav="envivo" style="width:100%;min-height:46px">Ver en vivo</button>
+        <button class="btn btn-zoom" data-nav="envivo" style="width:100%;min-height:46px">Ver mentorías</button>
       </div>
     </aside>
   </div></section>
@@ -815,7 +827,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
 <nav class="bottomnav" aria-label="Navegación móvil">
   <button data-nav="home" class="on"><span class="ic"><svg class="i-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>Inicio</button>
   <button data-nav="aula"><span class="ic"><svg class="i-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>Aula</button>
-  <button data-nav="envivo"><span class="ic"><svg class="i-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg></span>En vivo</button>
+  <button data-nav="envivo"><span class="ic"><svg class="i-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/></svg></span>Mentorías</button>
   <button data-nav="comunidad"><span class="ic"><svg class="i-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span>Comunidad</button>
   <button data-nav="miembros"><span class="ic"><svg class="i-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span>Ranking</button>
 </nav>
