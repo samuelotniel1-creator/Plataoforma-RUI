@@ -246,7 +246,7 @@ function logout(){
   document.documentElement.classList.add('out'); document.title = 'Entra a Legado'; Entry.start(); $('#lgMail').focus();
 }
 const Entry = (function(){
-  const P = [['L','historia','50% 18%','Vence tus “es que”.'],['E','comunica','50% 30%','Comunícate con confianza.'],['G','invictus','50% 40%','Conecta con tu audiencia.'],['A','estudio','50% 42%','Tu historia es tu marca.'],['D','contenido','20% 35%','Contenido que hace Rui-do.'],['O','impacto','50% 18%','Convierte tu visibilidad en oportunidades.']];
+  const P = [['L','historia','50% 41%','Vence tus “es que”.'],['E','comunica','50% 30%','Comunícate con confianza.'],['G','invictus','50% 40%','Conecta con tu audiencia.'],['A','estudio','50% 42%','Tu historia es tu marca.'],['D','contenido','20% 35%','Contenido que hace Rui-do.'],['O','impacto','50% 38%','Convierte tu visibilidad en oportunidades.']];
   const root = $('#login'), art = $('#lgArt'), word = $('#lgWord'), pause = $('#lgPause');
   let k = 0, t = null, stop = RM;
   $('#lgFirma').src = IMG.firma;
