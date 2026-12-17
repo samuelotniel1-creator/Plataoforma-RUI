@@ -1,0 +1,157 @@
+{
+  "_nota": "Temario base de la academia LEGADO. Es una propuesta de trabajo para grabar: Rui la valida y ajusta antes de publicarla. Duraciones = objetivo de grabación. Los materiales viven en /materiales/.",
+  "mentorias": [
+    { "dia": "Lunes", "hora": "7:00 PM", "zona": "CDMX", "titulo": "Mentoría LEGADO: estrategia y marca", "foco": "Revisión de avances de la semana, dudas de los cursos L, G y A, y tu plan de 90 días." },
+    { "dia": "Miércoles", "hora": "8:00 PM", "zona": "CDMX", "titulo": "Mentoría LEGADO: escenario y contenido", "foco": "Revisión en vivo de reels, discursos y presentaciones de los miembros (cursos E y D)." },
+    { "dia": "Viernes", "hora": "7:00 PM", "zona": "CDMX", "titulo": "Mentoría LEGADO: oportunidades", "foco": "Ofertas, embudos, ventas y casos de la comunidad en silla caliente (curso O)." }
+  ],
+  "cursos": [
+    {
+      "id": "inicio", "letra": "", "img": "marca", "pos": "60% 35%",
+      "titulo": "Empieza aquí: bienvenido a LEGADO",
+      "desc": "Tu primera hora en la academia: quién es Rui, cómo funciona LEGADO, las mentorías en vivo y tu plan de 90 días.",
+      "material": { "archivo": "00-plan-legado-90-dias.pdf", "nombre": "Plan LEGADO de 90 días" },
+      "modulos": [
+        { "t": "Bienvenida", "lecciones": [
+          ["Bienvenido a tu Legado", "6 min", "Video", "Rui cuenta su historia en cinco minutos (Mozambique, los 'es que', México) y por qué creó LEGADO."],
+          ["Cómo usar la plataforma", "5 min", "Video", "Recorrido por el aula, los en vivos, la comunidad y dónde descargar los materiales."],
+          ["Las mentorías en vivo", "4 min", "Video", "Lunes y viernes 7:00 PM, miércoles 8:00 PM (CDMX): qué pasa en cada una y cómo prepararte."],
+          ["Taller: tu plan LEGADO de 90 días", "15 min", "Taller", "Llena el plan de 90 días: tu meta, tus tres hábitos y tu ruta por los seis pilares."]
+        ]}
+      ]
+    },
+    {
+      "id": "liderazgo", "letra": "L", "img": "historia", "pos": "50% 32%",
+      "titulo": "Liderazgo: vence tus “es que”",
+      "desc": "Liderarte a ti primero: nombra tus excusas, decide y construye la disciplina que sostiene tu marca.",
+      "material": { "archivo": "L-cuaderno-liderazgo.pdf", "nombre": "Cuaderno L: Liderazgo" },
+      "modulos": [
+        { "t": "Tus “es que”", "lecciones": [
+          ["¿Cuántos “es que” has vencido?", "10 min", "Video", "La pregunta eje de Rui y los obstáculos que él venció: visas, racismo, dos años sin trabajo."],
+          ["Del obstáculo a la decisión", "12 min", "Video", "Cómo un 'es que' se convierte en la parte más poderosa de tu historia."],
+          ["Taller: inventario de tus “es que”", "15 min", "Taller", "Escribe tus excusas, de dónde vienen y cuál vas a vencer primero."]
+        ]},
+        { "t": "Disciplina", "lecciones": [
+          ["Ideas × disciplina × oportunidades", "12 min", "Video", "La fórmula de Rui: sin disciplina, las ideas no llegan a oportunidades."],
+          ["Tu hora de Rui-do: hábitos diarios", "10 min", "Video", "Un bloque diario de 60 minutos para tu marca, aunque tengas otro trabajo."],
+          ["Tu círculo: quién te sostiene", "9 min", "Video", "Las personas que te impulsan y cómo pedir apoyo sin pena."]
+        ]},
+        { "t": "Decide", "lecciones": [
+          ["Tu porqué en una frase", "9 min", "Video", "La razón que te va a sostener los días difíciles."],
+          ["Taller: tu compromiso de 90 días", "15 min", "Taller", "Firma tu carta compromiso y activa tu registro de hábitos."]
+        ]}
+      ]
+    },
+    {
+      "id": "escenario", "letra": "E", "img": "comunica", "pos": "50% 30%",
+      "titulo": "Escenario: comunícate con confianza",
+      "desc": "Primero los bloqueos emocionales, después la técnica: voz, cuerpo y un discurso de tres actos.",
+      "material": { "archivo": "E-cuaderno-escenario.pdf", "nombre": "Cuaderno E: Escenario" },
+      "modulos": [
+        { "t": "Rompe el bloqueo", "lecciones": [
+          ["El miedo no eres tú", "11 min", "Video", "De dónde viene el miedo a hablar y por qué no te define."],
+          ["Respiración y presencia", "9 min", "Video", "Tres ejercicios de respiración antes de hablar."],
+          ["Taller: tu primer minuto frente a cámara", "15 min", "Taller", "Graba un minuto presentándote, sin editar, y compártelo en la comunidad."]
+        ]},
+        { "t": "Tu voz y tu cuerpo", "lecciones": [
+          ["Tu voz no es lo que suena, es lo que mueve", "12 min", "Video", "Volumen, ritmo y emoción: la voz al servicio del mensaje."],
+          ["Lenguaje corporal que conecta", "12 min", "Video", "Postura, manos, mirada y el micrófono en la mano."],
+          ["Pausas, silencios y micrófono", "10 min", "Video", "Cómo usar el silencio y el micrófono a tu favor."]
+        ]},
+        { "t": "Tu discurso", "lecciones": [
+          ["Tu discurso en 3 actos", "14 min", "Video", "Origen, obstáculo y giro: la estructura con la que Rui cuenta su historia."],
+          ["Abre y cierra con fuerza", "10 min", "Video", "Primeras y últimas frases que la gente recuerda."],
+          ["Taller: graba tu discurso de 3 minutos", "20 min", "Taller", "Escribe, ensaya y graba tu discurso; se revisa en la mentoría del miércoles."]
+        ]}
+      ]
+    },
+    {
+      "id": "gente", "letra": "G", "img": "invictus", "pos": "50% 40%",
+      "titulo": "Gente: conecta con tu audiencia",
+      "desc": "A quién le hablas, qué dolor nombras y cómo convertir seguidores en una comunidad que te sigue de verdad.",
+      "material": { "archivo": "G-cuaderno-gente.pdf", "nombre": "Cuaderno G: Gente" },
+      "modulos": [
+        { "t": "A quién le hablas", "lecciones": [
+          ["Tu persona ideal no es todo el mundo", "11 min", "Video", "Elige a una persona concreta a la que tu historia ayuda."],
+          ["El dolor que nombras", "10 min", "Video", "Nombrar el problema de tu gente con sus propias palabras."],
+          ["Taller: el mapa de tu audiencia", "15 min", "Taller", "Llena el mapa: quién es, qué le duele, qué desea y dónde está."]
+        ]},
+        { "t": "Conecta", "lecciones": [
+          ["Cercanía: responde tú mismo", "9 min", "Video", "Por qué Rui responde comentarios y mensajes en persona."],
+          ["Comunidad antes que audiencia", "11 min", "Video", "Seguidores miran; una comunidad participa. Cómo pasar de uno a otro."],
+          ["Networking que sí funciona", "12 min", "Video", "Cómo acercarte a personas clave sin pedir favores en frío."]
+        ]},
+        { "t": "Cuida a tu gente", "lecciones": [
+          ["De seguidor a familia", "10 min", "Video", "Gratitud, reconocimiento y celebrar los logros de tu gente."],
+          ["Taller: tu ritual de respuesta diaria", "12 min", "Taller", "Diseña tus 20 minutos diarios de respuesta y tu lista de 20 contactos clave."]
+        ]}
+      ]
+    },
+    {
+      "id": "autenticidad", "letra": "A", "img": "estudio", "pos": "50% 38%",
+      "titulo": "Autenticidad: tu historia es tu marca",
+      "desc": "Estructura tu historia, encuentra lo que te hace diferente y conviértelo en tu frase, tu imagen y tu presentación.",
+      "material": { "archivo": "A-cuaderno-autenticidad.pdf", "nombre": "Cuaderno A: Autenticidad" },
+      "modulos": [
+        { "t": "Tu historia", "lecciones": [
+          ["Tu historia no tiene que ser perfecta para ser poderosa", "10 min", "Video", "Por qué la gente conecta con lo que venciste, no con un pedestal."],
+          ["El mapa de tu historia en 4 momentos", "14 min", "Video", "Origen, obstáculo, giro e invitación."],
+          ["Taller: tu historia en 10 líneas", "20 min", "Taller", "Escribe tu historia en diez líneas usando el mapa de cuatro momentos."]
+        ]},
+        { "t": "Posiciónate", "lecciones": [
+          ["Qué te hace diferente", "11 min", "Video", "Tu origen, tus cicatrices y tu forma de ver el mundo como ventaja."],
+          ["Tu frase bandera", "9 min", "Video", "Una frase que te identifique, como 'Haz Rui-do'."],
+          ["Tu uniforme visual", "12 min", "Video", "El sombrero de Rui: elige tu color, tu símbolo y tu estilo de foto."]
+        ]},
+        { "t": "Preséntate", "lecciones": [
+          ["Tu bio en 3 líneas", "9 min", "Video", "Quién eres, a quién ayudas y qué te pueden pedir."],
+          ["Preséntate en 30 segundos", "10 min", "Taller", "Graba tu presentación de 30 segundos para eventos y redes."]
+        ]}
+      ]
+    },
+    {
+      "id": "difusion", "letra": "D", "img": "contenido", "pos": "62% 35%",
+      "titulo": "Difusión: contenido que hace Rui-do",
+      "desc": "Ideas, ganchos y el reel selfie grabado con tu celular, con un calendario de 30 días para ser constante.",
+      "material": { "archivo": "D-cuaderno-difusion.pdf", "nombre": "Cuaderno D: Difusión" },
+      "modulos": [
+        { "t": "Ideas", "lecciones": [
+          ["Tu historia en 30 ideas", "12 min", "Video", "Cómo sacar 30 publicaciones de una sola historia."],
+          ["Ganchos: los primeros 3 segundos", "10 min", "Video", "Diez formas de abrir un video para que no lo pasen."]
+        ]},
+        { "t": "Graba con tu celular", "lecciones": [
+          ["El reel selfie paso a paso", "15 min", "Video", "El formato con el que Rui creció: caminando, a cámara, con emoción."],
+          ["Luz, encuadre y sonido sin equipo caro", "12 min", "Video", "Lo mínimo que necesitas y cómo usarlo."],
+          ["Taller: graba y publica tu primer reel", "20 min", "Taller", "Guion, grabación y publicación; compártelo en la comunidad."]
+        ]},
+        { "t": "Constancia", "lecciones": [
+          ["Tu calendario de 30 días", "14 min", "Video", "Qué publicar cada día sin quedarte en blanco."],
+          ["Un solo llamado a la acción", "8 min", "Video", "Pide una sola cosa por publicación, como 'comenta marca personal'."],
+          ["Lee tus números sin obsesionarte", "10 min", "Video", "Qué métricas mirar una vez por semana y cuáles ignorar."]
+        ]}
+      ]
+    },
+    {
+      "id": "oportunidades", "letra": "O", "img": "impacto", "pos": "50% 32%",
+      "titulo": "Oportunidades: convierte tu visibilidad",
+      "desc": "De la historia a la oferta: tu producto, tu embudo simple del comentario al Zoom y cómo ofrecer sin vender feo.",
+      "material": { "archivo": "O-cuaderno-oportunidades.pdf", "nombre": "Cuaderno O: Oportunidades" },
+      "modulos": [
+        { "t": "Tu oferta", "lecciones": [
+          ["De la historia al producto", "14 min", "Video", "Curso, mentoría, conferencia o servicio: qué puedes ofrecer hoy."],
+          ["Taller: tu oferta en una página", "12 min", "Taller", "Para quién es, qué resuelve, qué incluye y cómo se compra."]
+        ]},
+        { "t": "Tu embudo simple", "lecciones": [
+          ["Del comentario al mensaje directo", "10 min", "Video", "La palabra clave en tus publicaciones que abre la conversación."],
+          ["Del mensaje al Zoom", "12 min", "Video", "Cómo invitar a una masterclass o llamada sin presionar."],
+          ["Cómo armar tu masterclass gratuita", "15 min", "Video", "Estructura de 45 minutos: historia, enseñanza e invitación."]
+        ]},
+        { "t": "Ofrece sin vender feo", "lecciones": [
+          ["Cómo ofrecer sin vender feo", "14 min", "Video", "Ofrecer como un servicio, no como una presión."],
+          ["Objeciones: tu competencia no es mejor que tú", "10 min", "Video", "Las dudas más comunes y cómo responderlas con tu historia."],
+          ["Taller: publica tu primera oferta", "20 min", "Taller", "Publica tu oferta y cuéntalo en la comunidad."]
+        ]}
+      ]
+    }
+  ]
+}

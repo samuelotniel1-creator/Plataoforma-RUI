@@ -1,0 +1,39 @@
+/* Cuadernos LEGADO: hoja carta, imprimible y rellenable a mano */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap");
+:root{
+  --night:#12090b; --wine:#4a0e18; --accent:#9e2b3f; --red:#e0414a;
+  --gold:#c9a24b; --cream:#f3e7d3; --paper:#fffcf7; --ink:#2e1b20; --muted:#7d675f; --line:#e6d6c4;
+  --display:"Playfair Display",Georgia,serif; --body:Manrope,Arial,sans-serif;
+}
+@page{size:letter;margin:16mm 16mm 18mm}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:11pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* portada: ocupa la primera hoja */
+.portada{height:247mm;display:flex;flex-direction:column;justify-content:space-between;background:var(--night);color:var(--cream);margin:-16mm -16mm 0;padding:22mm 18mm;page-break-after:always}
+.portada .marca{font-family:var(--display);font-weight:800;font-size:16pt}
+.portada .letra{font-family:var(--display);font-weight:800;font-size:150pt;line-height:.9;color:var(--red)}
+.portada h1{font-family:var(--display);font-weight:800;font-size:34pt;line-height:1.05;margin:0 0 8mm;text-transform:uppercase}
+.portada p{font-size:12pt;max-width:130mm;margin:0;color:#d2bcae}
+.portada .pie{font-size:9.5pt;color:#d2bcae}
+h2{font-family:var(--display);font-weight:800;font-size:20pt;color:var(--wine);margin:0 0 3mm;page-break-after:avoid}
+h3{font-size:12.5pt;font-weight:800;margin:6mm 0 2mm;color:var(--ink);page-break-after:avoid}
+p{margin:0 0 3mm}
+.hoja{page-break-before:always}
+.intro{border-left:0;background:var(--cream);border-radius:3mm;padding:5mm 6mm;margin:0 0 5mm}
+.frase{font-family:var(--display);font-size:15pt;font-weight:700;color:var(--accent);margin:4mm 0}
+/* espacios para escribir */
+.lineas{border:0;margin:0 0 4mm}
+.lineas span{display:block;height:9mm;border-bottom:1px solid var(--line)}
+.caja{border:1.2px solid var(--line);border-radius:3mm;padding:4mm 5mm;margin:0 0 4mm;min-height:30mm;page-break-inside:avoid}
+.caja b{display:block;font-size:10pt;color:var(--accent);margin-bottom:2mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+table{width:100%;border-collapse:collapse;margin:0 0 5mm;font-size:10pt;page-break-inside:avoid}
+th{background:var(--wine);color:var(--cream);text-align:left;padding:2mm 3mm;font-weight:700}
+td{border:1px solid var(--line);padding:2mm 3mm;height:9mm;vertical-align:top}
+.check li{list-style:none;margin:0 0 2.5mm;padding-left:7mm;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:1mm;width:4mm;height:4mm;border:1.2px solid var(--accent);border-radius:1mm}
+ul.check{padding:0;margin:0 0 4mm}
+.nota{font-size:9pt;color:var(--muted)}
+.firma{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:14mm}
+.firma span{border-top:1px solid var(--ink);padding-top:2mm;font-size:9.5pt;color:var(--muted)}
