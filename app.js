@@ -229,9 +229,11 @@ document.addEventListener('click', e => {
 });
 
 /* ================= portadas ================= */
+const shiftCls = c => c.letra && c.img === 'contenido' ? ' class="ltr-shift"' : '';
+const nMod = c => c.modules.length + (c.modules.length === 1 ? ' módulo' : ' módulos');
 function art(c, o){
   o = o || {};
-  return '<span class="art"><img src="' + IMG[c.img] + '" style="object-position:' + (c.pos || 'center') + '" alt=""><span class="art-m" aria-hidden="true">' + (c.letra || 'L') + '</span>' +
+  return '<span class="art"><img' + shiftCls(c) + ' src="' + IMG[c.img] + '" style="object-position:' + (c.pos || 'center') + '" alt="">' + (c.letra ? '<span class="pletter" aria-hidden="true">' + c.letra + '</span>' : '') +
     (o.badge ? '<span class="art-b">' + esc(o.badge) + '</span>' : '') + (o.locked ? '<span class="art-lock">' + SV.lock + ' Sin acceso</span>' : '') +
     (o.progress ? '<span class="art-p"><i style="width:' + pctOf(c) + '%"></i></span>' : '') + '<span class="art-t">' + esc(c.title) + '</span></span>';
 }
@@ -260,7 +262,7 @@ function renderBill(first){
     const copy = $('.nx-copy'); copy.classList.remove('swap'); void copy.offsetWidth; copy.classList.add('swap'); clearTimeout(window.nxSwapT); window.nxSwapT = setTimeout(() => copy.classList.remove('swap'), 1000);
   }
   const t = $('#nxTitle'); t.innerHTML = b.title || esc(c.title); t.classList.toggle('long', t.textContent.length > 16);
-  $('#nxMeta').innerHTML = ['<span class="yr">2026</span>', '<span class="chip2">' + (c.letra ? PILARES[c.letra] : 'Bienvenida') + '</span>', '<span>' + c.modules.length + ' módulos, ' + totalLessons(c) + ' lecciones</span>', '<span class="chip2">HD</span>'].join('') + (c.material ? '<span class="chip2">Cuaderno descargable</span>' : '');
+  $('#nxMeta').innerHTML = ['<span class="yr">2026</span>', '<span class="chip2">' + (c.letra ? PILARES[c.letra] : 'Bienvenida') + '</span>', '<span>' + nMod(c) + ', ' + totalLessons(c) + ' lecciones</span>', '<span class="chip2">HD</span>'].join('') + (c.material ? '<span class="chip2">Cuaderno descargable</span>' : '');
   $('#nxComing').textContent = b.coming;
   $('#nxDesc').textContent = c.desc;
   renderWeek();
@@ -316,9 +318,9 @@ function renderHome(){
   const recent = S.courses.filter(c => !c.extra).slice().sort((a, b) => b.addedAt - a.addedAt);
   $('#rowRecent').innerHTML = recent.map(c => '<button class="nxc" data-open-course="' + c.id + '">' + art(c, {badge:c.letra ? 'Pilar ' + c.letra : 'Nuevo', locked:!canSee(c)}) + '<span class="cap"><b>' + esc(pillarName(c)) + '</b>' + totalLessons(c) + ' lecciones' + (c.material ? ', con cuaderno' : '') + '</span></button>').join('');
   const next = S.courses.filter(c => pctOf(c) === 0 && cont.indexOf(c) < 0);
-  $('#rowForYou').innerHTML = (next.length ? next : S.courses).map(c => '<button class="nxc" data-open-course="' + c.id + '">' + art(c, {badge:c.extra ? 'Extra' : '', locked:!canSee(c)}) + '<span class="cap"><b>' + esc(pillarName(c)) + '</b>' + esc(c.modules.length + ' módulos') + '</span></button>').join('');
+  $('#rowForYou').innerHTML = (next.length ? next : S.courses).map(c => '<button class="nxc" data-open-course="' + c.id + '">' + art(c, {badge:c.extra ? 'Extra' : '', locked:!canSee(c)}) + '<span class="cap"><b>' + esc(pillarName(c)) + '</b>' + esc(nMod(c)) + '</span></button>').join('');
   const ns = nextSession();
-  $('#rowLive').innerHTML = SESSIONS.map(s => '<button class="nxc" data-nav="envivo">' + art({title:s.short, img:s.img, pos:s.pos, letra:'L'}, {badge:s === ns.s ? 'Próxima' : 'En vivo'}) + '<span class="cap"><b>' + esc(s.title) + '</b>' + s.label + ', ' + s.hora + ' CDMX, por Zoom</span></button>').join('');
+  $('#rowLive').innerHTML = SESSIONS.map(s => '<button class="nxc" data-nav="envivo">' + art({title:s.short, img:s.img, pos:s.pos}, {badge:s === ns.s ? 'Próxima' : 'En vivo'}) + '<span class="cap"><b>' + esc(s.title) + '</b>' + s.label + ', ' + s.hora + ' CDMX, por Zoom</span></button>').join('');
   renderHomeComm();
 }
 function renderHomeComm(){
@@ -347,7 +349,7 @@ function renderAula(){
   $('#aulaAdminBar').hidden = !adm;
   $('#aulaGrid').innerHTML = list.map(c => {
     const p = pctOf(c), locked = !canSee(c), idx = S.courses.indexOf(c), vids = lessonsOf(c).filter(l => l.video).length;
-    return '<div class="gcard' + (locked ? ' locked' : '') + '"><button class="gopen" data-open-course="' + c.id + '"><span class="cover"><img src="' + IMG[c.img] + '" style="object-position:' + (c.pos || 'center') + '" alt="">' + (c.letra ? '<span class="gletter" aria-hidden="true">' + c.letra + '</span>' : '') + (locked ? '<span class="art-lock">' + SV.lock + ' Sin acceso</span>' : '') + '</span><span class="ginfo"><span class="tagrow"><span class="tag">' + esc(pillarName(c)) + '</span>' + (c.material ? '<span class="tag free">Con cuaderno</span>' : '') + (p === 100 ? '<span class="tag new">Completado</span>' : '') + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.desc) + '</p><span class="pbar"><i style="width:' + p + '%"></i></span><span class="pmeta"><span class="left">' + p + '%, ' + doneCount(c) + ' de ' + totalLessons(c) + ' lecciones</span><span>' + c.modules.length + ' módulos</span></span></span></button>' +
+    return '<div class="gcard' + (locked ? ' locked' : '') + '"><button class="gopen" data-open-course="' + c.id + '"><span class="cover"><img' + shiftCls(c) + ' src="' + IMG[c.img] + '" style="object-position:' + (c.pos || 'center') + '" alt="">' + (c.letra ? '<span class="pletter" aria-hidden="true">' + c.letra + '</span>' : '') + (locked ? '<span class="art-lock">' + SV.lock + ' Sin acceso</span>' : '') + '</span><span class="ginfo"><span class="tagrow"><span class="tag">' + esc(pillarName(c)) + '</span>' + (c.material ? '<span class="tag free">Con cuaderno</span>' : '') + (p === 100 ? '<span class="tag new">Completado</span>' : '') + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.desc) + '</p><span class="pbar"><i style="width:' + p + '%"></i></span><span class="pmeta"><span class="left">' + p + '%, ' + doneCount(c) + ' de ' + totalLessons(c) + ' lecciones</span><span>' + nMod(c) + '</span></span></span></button>' +
       (adm ? '<div class="gadmin"><span class="gvid">' + vids + ' de ' + totalLessons(c) + ' videos</span><button class="ibtn" data-cmove="' + c.id + ':-1" aria-label="Subir ' + esc(c.title) + '"' + (idx === 0 ? ' disabled' : '') + '>' + SV.up + '</button><button class="ibtn" data-cmove="' + c.id + ':1" aria-label="Bajar ' + esc(c.title) + '"' + (idx === S.courses.length - 1 ? ' disabled' : '') + '>' + SV.down + '</button><button class="btn btn-ghost2 sm" data-cedit="' + c.id + '">' + SV.edit + ' Editar</button></div>' : '') + '</div>';
   }).join('');
   $('#aulaEmpty').style.display = list.length ? 'none' : 'block';
@@ -765,7 +767,7 @@ function renderLive(){
   $('#repChips').innerHTML = [['all', 'Todas']].concat(SESSIONS.map(s => [String(s.dow), s.short])).map(c => '<button class="chip" data-repf="' + c[0] + '" aria-pressed="' + (repFilter === c[0]) + '">' + esc(c[1]) + '</button>').join('');
   const list = S.replays.filter(r => repFilter === 'all' || String(r.dow) === repFilter).sort((a, b) => b.date < a.date ? -1 : b.date > a.date ? 1 : 0);
   $('#rowReplays').innerHTML = list.length ? list.map(r => { const s = sessionOf(r.dow);
-    return '<div class="rcard"><button class="nxc" data-replay="' + r.id + '">' + art({title:r.title || s.title, img:s.img, pos:s.pos, letra:'L'}, {badge:s.short}) + '<span class="cap"><b>' + esc(dayDate(r.date).replace(/^./, c => c.toUpperCase())) + '</b>' + (r.video ? 'Ver la grabación' : 'Grabación pendiente de subir') + '</span></button>' +
+    return '<div class="rcard"><button class="nxc" data-replay="' + r.id + '">' + art({title:r.title || s.title, img:s.img, pos:s.pos}, {badge:s.short}) + '<span class="cap"><b>' + esc(dayDate(r.date).replace(/^./, c => c.toUpperCase())) + '</b>' + (r.video ? 'Ver la grabación' : 'Grabación pendiente de subir') + '</span></button>' +
       (adm ? '<div class="radm"><button class="btn btn-ghost2 sm" data-redit="' + r.id + '">' + SV.edit + ' Editar</button><button class="ibtn danger" data-rdel="' + r.id + '" aria-label="Eliminar grabación">' + SV.trash + '</button></div>' : '') + '</div>'; }).join('')
     : '<p class="empty-row">Todavía no hay grabaciones de esta mentoría.</p>';
 }

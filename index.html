@@ -378,7 +378,6 @@ body.is-home .topbar .mainnav button.on{color:var(--paper);background:var(--acce
 .art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--night)}
 .art img{width:100%;height:100%;object-fit:cover}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--a-night-92) 0%,var(--a-night-0) 60%)}
-.art-m{position:absolute;top:7px;left:9px;z-index:1;font-family:var(--font-display);font-weight:800;font-size:21px;line-height:1;color:var(--red-bright)}
 .art-b{position:absolute;top:8px;right:8px;z-index:1;background:var(--accent);color:var(--paper);font-size:12px;font-weight:800;padding:3px 8px;border-radius:4px}
 .art-t{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;font-family:var(--font-display);font-weight:800;text-transform:uppercase;color:var(--on-night);font-size:17px;line-height:1.06;text-align:left;text-wrap:balance}
 .art-p{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:2;background:var(--a-paper-24)}
@@ -429,7 +428,7 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
 @media (prefers-reduced-motion:reduce){.nx-item .tick{animation:none}.nx-art img.enter,.nx-copy.swap>*{animation:none}.nx-item,.nxc .art{transition:none}}
 
 /* ---------- LEGADO: admin, editor, comunidad con comentarios ---------- */
-:root{--ok-bg:#e6f6ec;--warn-bg:#fff3d6;--warn-ink:#7a5510;--bad-bg:#fbe4e4;--bad-ink:#9b1c25;--rx-like:#1a62bd;--rx-love:#d92d35;--rx-fire:#c96f2e;--rx-insp:#a9853a;--rx-fun:#5d7a4a;--bubble:#f8efe3}
+:root{--a-glow-95:rgba(255,252,247,.95);--a-glow-80:rgba(255,252,247,.8);--a-glow-35:rgba(255,252,247,.35);--a-glow-0:rgba(255,252,247,0);--ok-bg:#e6f6ec;--warn-bg:#fff3d6;--warn-ink:#7a5510;--bad-bg:#fbe4e4;--bad-ink:#9b1c25;--rx-like:#1a62bd;--rx-love:#d92d35;--rx-fire:#c96f2e;--rx-insp:#a9853a;--rx-fun:#5d7a4a;--bubble:#f8efe3}
 [hidden]{display:none !important}
 .comm-layout>*,.ed-les-main>*,.ed-les-video>*{min-width:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -508,10 +507,14 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
 .adminbar b{color:var(--on-night)}
 .gcard{position:relative}
 .gcard .gopen{display:flex;flex-direction:column;flex:1;background:none;border:0;padding:0;text-align:left;color:inherit;width:100%}
-.gcard .gletter{position:absolute;top:10px;left:12px;font-family:var(--font-display);font-weight:800;font-size:34px;line-height:1;color:var(--paper);text-shadow:0 2px 12px var(--a-night-55)}
+/* en esta foto Rui está a la izquierda: se acerca para dejarle lugar a la letra */
+.art img.ltr-shift,.gcard .cover img.ltr-shift{transform:scale(1.36);transform-origin:0 24%}
+/* letra del pilar: grande, sobre un resplandor claro que la separa de la foto */
+.pletter{position:absolute;top:0;left:0;z-index:1;width:190px;height:170px;padding:8px 0 0 14px;font-family:var(--font-display);font-weight:800;font-size:68px;line-height:1;text-align:left;color:var(--accent);background:radial-gradient(circle at 40px 44px,var(--a-glow-95) 0,var(--a-glow-80) 26px,var(--a-glow-35) 52px,var(--a-glow-0) 88px);pointer-events:none}
+.gcard .pletter{width:270px;height:217px;padding:10px 0 0 18px;font-size:96px;background:radial-gradient(circle at 54px 60px,var(--a-glow-95) 0,var(--a-glow-80) 38px,var(--a-glow-35) 74px,var(--a-glow-0) 122px)}
 .gcard.locked .cover img{filter:grayscale(.7) brightness(.8)}
 .art-lock{position:absolute;right:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:var(--night);color:var(--on-night);font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px}
-.art .art-lock{bottom:auto;top:8px;right:auto;left:34px}
+.art .art-lock{bottom:auto;top:40px}
 .gadmin{display:flex;gap:6px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:var(--card2)}
 .gadmin .gvid{flex:1;font-size:12.5px;font-weight:800;color:var(--muted)}
 /* curso */
