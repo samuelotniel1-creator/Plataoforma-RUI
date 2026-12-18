@@ -431,6 +431,66 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
 :root{--a-glow-95:rgba(255,252,247,.95);--a-glow-80:rgba(255,252,247,.8);--a-glow-35:rgba(255,252,247,.35);--a-glow-0:rgba(255,252,247,0);--ok-bg:#e6f6ec;--warn-bg:#fff3d6;--warn-ink:#7a5510;--bad-bg:#fbe4e4;--bad-ink:#9b1c25;--rx-like:#1a62bd;--rx-love:#d92d35;--rx-fire:#c96f2e;--rx-insp:#a9853a;--rx-fun:#5d7a4a;--bubble:#f8efe3}
 [hidden]{display:none !important}
 .comm-layout>*,.ed-les-main>*,.ed-les-video>*{min-width:0}
+/* LEGADO: comunidad con cartelera, como el inicio */
+.cm-bill{padding-top:100px}
+.cm-bill :focus-visible{outline-color:var(--paper)}
+.cm-art{width:66%;height:84%;overflow:hidden}
+.cm-kb{position:absolute;inset:0;animation:cmkb 24s ease-in-out infinite alternate;transform-origin:62% 38%}
+@keyframes cmkb{from{transform:scale(1)}to{transform:scale(1.1) translate3d(-1.5%,-1%,0)}}
+.cm-copy{min-height:420px;max-width:600px}
+.cm-copy h1{overflow-wrap:break-word;min-width:0}
+.cm-faces{display:flex;align-items:center;margin:0 0 18px;padding-left:10px}
+.cm-faces .avatar{width:46px;height:46px;font-size:15px;margin-left:-10px;box-shadow:0 0 0 3px var(--night)}
+.cm-faces .more{margin-left:14px;font-weight:800;font-size:14px;color:var(--on-night);text-shadow:0 1px 8px var(--night)}
+.cm-copy.swap .cm-faces .avatar{animation:cmface .5s cubic-bezier(.2,.8,.3,1.25) both}
+@keyframes cmface{from{opacity:0;transform:scale(.3) translateY(10px)}to{opacity:1;transform:none}}
+.cm-stats{display:flex;gap:34px;margin:24px 0 0}
+.cm-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0}
+.cm-stats dd{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(28px,2.6vw,38px);line-height:1;color:var(--on-night);font-variant-numeric:tabular-nums}
+.cm-stats dt{font-size:13.5px;font-weight:700;color:var(--on-night-muted);margin-top:5px}
+.cm-bill .nxc .cap{color:var(--on-night-muted)}
+.cm-bill .nxc .cap b{color:var(--on-night)}
+.cm-q{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;color:var(--on-night);font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cm-tc .art{aspect-ratio:4/3}
+.cm-blk{padding-top:30px}
+.cm-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.cm-cat{position:relative;display:block;aspect-ratio:16/10;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--night);color:var(--on-night);text-align:left;min-height:0;isolation:isolate;transition:transform .2s ease}
+.cm-cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s ease}
+.cm-cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--a-night-92),var(--a-night-0) 75%)}
+.cm-cat span{position:absolute;left:11px;bottom:9px;z-index:1;font-weight:800;font-size:15px}
+.cm-cat:hover{transform:translateY(-3px)}
+.cm-cat:hover img{opacity:1}
+.cm-cat[aria-pressed="true"] img{opacity:1}
+.cm-cat[aria-pressed="true"]::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:2;background:var(--red-bright)}
+.sc-img{position:relative;display:block;margin:-20px -20px 16px;aspect-ratio:16/8;overflow:hidden;border-radius:16px 16px 0 0;background:var(--night)}
+.sc-img img{width:100%;height:100%;object-fit:cover}
+.sc-img .art-b{left:12px;right:auto;top:12px}
+#commLive .sc-img{margin:0 0 14px;border-radius:12px;aspect-ratio:16/9}
+.cm-bill.hold .cm-kb{animation-play-state:paused}
+.avatar.h1{background:linear-gradient(135deg,var(--red-bright),var(--wine-deep))}
+.avatar.h2{background:linear-gradient(135deg,var(--gold-bright),var(--wine-deep))}
+.post-head .avatar{color:var(--paper);font-size:14px;font-weight:900}
+.avatar.h3{background:linear-gradient(135deg,var(--accent),var(--night2))}
+.js .post.rv{opacity:0;transform:translateY(22px)}
+.js .post.rv.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.post.new{animation:cmnew .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cmnew{from{opacity:0;transform:translateY(-18px) scale(.97)}to{opacity:1;transform:none}}
+.actbtn.pop .rx-ic{animation:rxpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rxpop{0%{transform:scale(1)}45%{transform:scale(1.5)}100%{transform:scale(1)}}
+.rx-fly{position:absolute;left:14px;bottom:26px;z-index:5;pointer-events:none;animation:rxfly .95s ease-out forwards}
+.rx-fly svg{width:22px;height:22px}
+@keyframes rxfly{from{opacity:1;transform:translate3d(0,0,0) scale(.7)}to{opacity:0;transform:translate3d(var(--dx),-78px,0) scale(1.35)}}
+@media(max-width:980px){.cm-cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}}
+@media(max-width:640px){
+  .cm-bill{padding-top:60px}
+  .cm-art{width:100%;height:auto;aspect-ratio:4/3}
+  .cm-copy{min-height:0;margin-top:-96px}
+  .cm-faces .avatar{width:40px;height:40px;font-size:14px}
+  .cm-stats{gap:20px}
+  .cm-copy .nx-actions{flex-wrap:wrap}.cm-copy .nx-actions .btn{flex:1 1 auto}
+  .cm-cats{grid-auto-columns:128px}
+}
+@media (prefers-reduced-motion:reduce){.cm-kb,.cm-copy.swap .cm-faces .avatar,.post.new,.actbtn.pop .rx-ic{animation:none}.rx-fly{display:none}.js .post.rv{opacity:1;transform:none}.js .post.rv.in,.cm-cat,.cm-cat img{transition:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .muted{color:var(--muted)}
 .muted.sm,.sm.muted{font-size:13px}
@@ -687,7 +747,7 @@ html.out body{padding-bottom:0;background:var(--night)}
 @media(max-height:760px) and (min-width:901px){.lg-panel{padding-top:28px;padding-bottom:28px}.lg-lead{margin-bottom:22px}}
 @media (prefers-reduced-motion:reduce){.lg-art img.enter,.lg-cap p.swap,.lg.run .lg-word button[aria-pressed="true"]::after{animation:none}.lg-word button{transition:none}}
 </style>
-<script>try{if(JSON.parse(localStorage.getItem("legado-session")).role)document.documentElement.classList.remove("out")}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{if(JSON.parse(localStorage.getItem("legado-session")).role)document.documentElement.classList.remove("out")}catch(e){}</script>
 </head>
 <body class="is-home">
 
@@ -846,9 +906,28 @@ html.out body{padding-bottom:0;background:var(--night)}
 </div></div>
 
 <!-- ============ COMUNIDAD ============ -->
-<div class="view" id="view-comunidad"><div class="wrap">
-  <div class="pagehead"><h2>La <i>Comunidad</i></h2><p class="sub">El corazón de LEGADO: aquí la gente se presenta, pregunta, comparte sus avances y se ayuda. Todo en el mismo lugar que los cursos, sin grupos externos.</p></div>
-  <section class="blk"><div class="comm-layout">
+<div class="view" id="view-comunidad">
+  <section class="nx-bill cm-bill" aria-label="La comunidad LEGADO">
+    <div class="nx-art cm-art"><span class="cm-kb"><img id="cmImg" src="data:," alt=""></span></div>
+    <div class="wrap">
+      <div class="nx-copy cm-copy" id="cmCopy">
+        <div class="cm-faces" id="cmFaces" aria-hidden="true"></div>
+        <h1>Aquí nadie crece solo</h1>
+        <p class="nx-desc">Preséntate, pregunta y comparte tus avances con la familia LEGADO.</p>
+        <div class="nx-actions">
+          <button class="btn btn-light" id="cmWrite"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> Escribir a la comunidad</button>
+          <button class="btn btn-dim" data-nav="envivo"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg> Ver mentorías</button>
+        </div>
+        <dl class="cm-stats" id="cmStats"></dl>
+      </div>
+      <div class="nx-week">
+        <div class="nx-week-head"><h2>Lo más comentado</h2><button class="nx-pause" id="cmPause" aria-pressed="false">Pausar</button></div>
+        <div class="nx-track" id="cmTop"></div>
+      </div>
+    </div>
+  </section>
+<div class="wrap">
+  <section class="blk cm-blk"><div class="comm-layout">
     <div>
       <div class="composer">
         <label for="composerText" style="font-weight:800;display:block;margin-bottom:9px">Comparte algo con la comunidad</label>
@@ -862,17 +941,17 @@ html.out body{padding-bottom:0;background:var(--night)}
           <button class="btn btn-gold" id="publishBtn" style="min-height:46px;padding:10px 20px">Publicar</button>
         </div>
       </div>
-      <div class="chips" id="pchips" role="group" aria-label="Filtrar publicaciones" style="margin-top:0">
-        <button class="chip pchip" data-pfilter="all" aria-pressed="true">Todo</button>
-        <button class="chip pchip" data-pfilter="Anuncios" aria-pressed="false">Anuncios</button>
-        <button class="chip pchip" data-pfilter="Logros" aria-pressed="false">Logros</button>
-        <button class="chip pchip" data-pfilter="Preguntas" aria-pressed="false">Preguntas</button>
-        <button class="chip pchip" data-pfilter="Preséntate" aria-pressed="false">Preséntate</button>
+      <div class="cm-cats" id="pchips" role="group" aria-label="Filtrar publicaciones">
+        <button class="cm-cat" data-pfilter="all" aria-pressed="true"><img data-ci="marca" src="data:," alt=""><span>Todo</span></button>
+        <button class="cm-cat" data-pfilter="Anuncios" aria-pressed="false"><img data-ci="hero" src="data:," alt=""><span>Anuncios</span></button>
+        <button class="cm-cat" data-pfilter="Logros" aria-pressed="false"><img data-ci="contenido" src="data:," alt=""><span>Logros</span></button>
+        <button class="cm-cat" data-pfilter="Preguntas" aria-pressed="false"><img data-ci="comunica" src="data:," alt=""><span>Preguntas</span></button>
+        <button class="cm-cat" data-pfilter="Preséntate" aria-pressed="false"><img data-ci="invictus" src="data:," alt=""><span>Preséntate</span></button>
       </div>
       <div id="feed"></div>
     </div>
     <aside>
-      <div class="sidecard"><h3>Sobre la comunidad</h3>
+      <div class="sidecard"><span class="sc-img"><img data-ci="angeles" src="data:," alt=""></span><h3>Sobre la comunidad</h3>
         <p style="color:var(--muted);font-size:14px;margin:0 0 12px">Conecta. Aprende. Crece. La comunidad de la academia LEGADO, guiada por Rui Machalele.</p>
         <div id="commStats"></div>
       </div>

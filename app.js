@@ -117,12 +117,12 @@ function seedState(){
     {id:'rui', n:'Rui Machalele', email:'equipo@ejemplo.com', wa:'', status:'activo', access:'all', since:'2026-10-01', pts:0, lvl:9, role:'admin', staff:true},
   ];
   const posts = [
-    {id:'p1', cat:'Anuncios', pinned:true, by:'rui', ts:now - 3 * day, img:'', text:'Familia, bienvenidos a LEGADO, nuestra nueva casa. Aquí viven tus cursos, las mentorías en vivo de lunes, miércoles y viernes, y esta comunidad. Empieza por el curso “Empieza aquí” y descarga tu plan de 90 días. Tu competencia no es mejor que tú: solo se animó a mostrarse primero.',
+    {id:'p1', cat:'Anuncios', pinned:true, by:'rui', ts:now - 3 * day, img:'', imgKey:'hero', text:'Familia, bienvenidos a LEGADO, nuestra nueva casa. Aquí viven tus cursos, las mentorías en vivo de lunes, miércoles y viernes, y esta comunidad. Empieza por el curso “Empieza aquí” y descarga tu plan de 90 días. Tu competencia no es mejor que tú: solo se animó a mostrarse primero.',
       rx:{love:['m1','m2','m5'], fire:['m7'], insp:['m3']}, comments:[
         {id:'c1', by:'m1', ts:now - 2 * day, text:'¡Gracias, Rui! Ya descargué el plan y lo voy a llenar hoy.', likes:['rui','m2'], replies:[
           {id:'c1r1', by:'rui', ts:now - 2 * day + 3600000, text:'Así se hace, Lucía. Te leo el lunes en la mentoría.', likes:['m1']}]},
         {id:'c2', by:'m7', ts:now - day, text:'¿Las mentorías quedan grabadas?', likes:[], replies:[
-          {id:'c2r1', by:'m2', ts:now - day + 1800000, text:'Sí, quedan en “En vivo”, en repeticiones.', likes:['m7']}]}]},
+          {id:'c2r1', by:'m2', ts:now - day + 1800000, text:'Sí, quedan en Mentorías, en grabaciones.', likes:['m7']}]}]},
     {id:'p2', cat:'Logros', by:'m1', ts:now - 5 * 3600000, img:'', text:'Hice el taller de “Tu historia en 10 líneas” y por fin la pude contar sin que sonara a currículum. Ya la grabé en un reel.',
       rx:{like:['m2','m3'], fire:['rui','m5']}, comments:[]},
     {id:'p3', cat:'Preguntas', by:'m7', ts:now - 9 * 3600000, img:'', text:'¿Alguien ya hizo el inventario de “es que”? Me cuesta elegir cuál vencer primero. ¿Algún consejo?',
@@ -139,6 +139,8 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) } catch (e) { S = null }
 if (!S || S.v !== 1) S = seedState();
 if (!S.replays) S.replays = seedReplays();
+(function(){ const p = S.posts.find(x => x.id === 'p1'); if (p && !p.img && p.imgKey === undefined) p.imgKey = 'hero';
+  S.posts.forEach(x => x.comments.forEach(c => c.replies.forEach(r => { if (r.id === 'c2r1') r.text = r.text.replace('quedan en “En vivo”, en repeticiones', 'quedan en Mentorías, en grabaciones'); }))); })();
 (function(){ const t = S.courses && S.courses.find(c => c.id === 'escenario'); const l = t && lessonsOfRaw(t).find(x => /se revisa en la mentoría del miércoles/.test(x.desc || '')); if (l) l.desc = l.desc.replace('mentoría del miércoles', 'taller del viernes'); })();
 function lessonsOfRaw(c){ return c.modules.reduce((a, m) => a.concat(m.lessons), []); }
 let saveWarned = false;
@@ -195,7 +197,8 @@ function showView(name){
   currentView = name;
   $$('.view').forEach(v => v.classList.remove('on'));
   const el = $('#view-' + name); if (el) el.classList.add('on');
-  document.body.classList.toggle('is-home', name === 'home');
+  document.body.classList.toggle('is-home', name === 'home' || name === 'comunidad');
+  if (name === 'comunidad') enterComm(); else stopComm();
   $$('.mainnav [data-nav], .bottomnav [data-nav]').forEach(b => b.classList.toggle('on', b.getAttribute('data-nav') === name || (name === 'curso' && b.getAttribute('data-nav') === 'aula')));
   window.scrollTo({top:0, behavior:'instant'});
   if (name === 'admin') renderAdmin();
@@ -706,14 +709,16 @@ function rxSummary(p){
   if (!ks.length) return '';
   return '<span class="rx-sum">' + ks.map(k => '<span class="rx-ic rx-' + k + '" title="' + RX[k].n + '">' + RX[k].svg + '</span>').join('') + '<span>' + rxCount(p) + '</span></span>';
 }
+const avh = id => { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ' h' + (h % 4); };
+const postImg = p => p.img || (p.imgKey && IMG[p.imgKey]) || '';
 function commentHTML(p, c, isReply, parent){
   const a = member(c.by) || {n:'Miembro'}, liked = c.likes.indexOf(S.me) > -1, mine = c.by === S.me;
-  return '<div class="cmt' + (isReply ? ' reply' : '') + '"><span class="avatar sm">' + esc(initials(a.n)) + '</span><div class="cmt-b"><div class="cmt-bubble"><b>' + esc(a.n) + (a.staff ? ' <span class="lvl">Mentor</span>' : '') + '</b><p>' + esc(c.text) + '</p></div><div class="cmt-a"><span>' + ago(c.ts) + '</span><button class="lnk' + (liked ? ' on' : '') + '" data-clike="' + p.id + ':' + c.id + '" aria-pressed="' + liked + '">Me gusta' + (c.likes.length ? ' (' + c.likes.length + ')' : '') + '</button><button class="lnk" data-creply="' + p.id + ':' + (parent ? parent.id : c.id) + ':' + esc(a.n) + '">Responder</button>' + (mine || isAdmin() ? '<button class="lnk" data-cdel="' + p.id + ':' + c.id + '">Borrar</button>' : '') + '</div></div></div>';
+  return '<div class="cmt' + (isReply ? ' reply' : '') + '"><span class="avatar sm' + avh(c.by) + '">' + esc(initials(a.n)) + '</span><div class="cmt-b"><div class="cmt-bubble"><b>' + esc(a.n) + (a.staff ? ' <span class="lvl">Mentor</span>' : '') + '</b><p>' + esc(c.text) + '</p></div><div class="cmt-a"><span>' + ago(c.ts) + '</span><button class="lnk' + (liked ? ' on' : '') + '" data-clike="' + p.id + ':' + c.id + '" aria-pressed="' + liked + '">Me gusta' + (c.likes.length ? ' (' + c.likes.length + ')' : '') + '</button><button class="lnk" data-creply="' + p.id + ':' + (parent ? parent.id : c.id) + ':' + esc(a.n) + '">Responder</button>' + (mine || isAdmin() ? '<button class="lnk" data-cdel="' + p.id + ':' + c.id + '">Borrar</button>' : '') + '</div></div></div>';
 }
 function postHTML(p){
   const a = member(p.by) || {n:'Miembro'}, mine = myRx(p), open = openComments[p.id], cc = commentCount(p);
-  let h = '<article class="post' + (p.pinned ? ' pinned' : '') + '" id="post-' + p.id + '"><div class="post-head"><span class="avatar">' + esc(initials(a.n)) + '</span><div><b>' + esc(a.n) + (a.staff ? ' <span class="lvl">Mentor</span>' : '') + '</b><span>' + ago(p.ts) + (a.lvl && !a.staff ? ', nivel ' + a.lvl : '') + '</span></div><span class="lvl" style="margin-left:auto">' + (p.pinned ? 'Fijado' : esc(p.cat)) + '</span></div><p class="post-text">' + esc(p.text) + '</p>' +
-    (p.img ? '<button class="post-img" data-zoom="' + p.id + '" aria-label="Ver imagen completa"><img src="' + p.img + '" alt="Imagen de la publicación de ' + esc(a.n) + '"></button>' : '') +
+  let h = '<article class="post' + (p.pinned ? ' pinned' : '') + '" id="post-' + p.id + '"><div class="post-head"><span class="avatar' + avh(p.by) + '">' + esc(initials(a.n)) + '</span><div><b>' + esc(a.n) + (a.staff ? ' <span class="lvl">Mentor</span>' : '') + '</b><span>' + ago(p.ts) + (a.lvl && !a.staff ? ', nivel ' + a.lvl : '') + '</span></div><span class="lvl" style="margin-left:auto">' + (p.pinned ? 'Fijado' : esc(p.cat)) + '</span></div><p class="post-text">' + esc(p.text) + '</p>' +
+    (postImg(p) ? '<button class="post-img" data-zoom="' + p.id + '" aria-label="Ver imagen completa"><img src="' + postImg(p) + '" alt="Imagen de la publicación de ' + esc(a.n) + '"></button>' : '') +
     '<div class="post-meta">' + rxSummary(p) + (cc ? '<button class="lnk" data-ctoggle="' + p.id + '">' + cc + ' comentarios</button>' : '') + '</div>' +
     '<div class="post-actions"><div class="rx-wrap"><button class="actbtn' + (mine ? ' on rx-' + mine : '') + '" data-rxquick="' + p.id + '" aria-label="' + (mine ? RX[mine].n + ', quitar reacción' : 'Me gusta') + '">' + (mine ? '<span class="rx-ic rx-' + mine + '">' + RX[mine].svg + '</span>' + RX[mine].n : '<span class="rx-ic">' + RX.like.svg + '</span>Me gusta') + '</button><button class="actbtn more" data-rxopen="' + p.id + '" aria-label="Elegir reacción" aria-expanded="false">+</button><div class="rx-pick" role="group" aria-label="Reacciones" hidden>' + REACTIONS.map(r => '<button class="rx-ic rx-' + r.k + '" data-rx="' + p.id + ':' + r.k + '" aria-label="' + r.n + '" title="' + r.n + '">' + r.svg + '</button>').join('') + '</div></div>' +
     '<button class="actbtn" data-ctoggle="' + p.id + '" aria-expanded="' + !!open + '">' + SV.chat + 'Comentar</button>' +
@@ -724,16 +729,69 @@ function postHTML(p){
   }
   return h + '</article>';
 }
+const seenPosts = new Set();
+let newPost = '', popRx = null;
+const revealIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); seenPosts.add(e.target.id); revealIO.unobserve(e.target); }), {rootMargin:'0px 0px -40px 0px'}) : null;
 function renderFeed(){
   const list = sortedPosts().filter(p => pFilter === 'all' || p.cat === pFilter || p.pinned);
   $('#feed').innerHTML = list.length ? list.map(postHTML).join('') : '<p class="empty-row">Todavía no hay publicaciones en esta categoría. ¡Sé la primera persona en publicar!</p>';
+  $$('#feed .post').forEach(el => {
+    if (el.id === 'post-' + newPost) { seenPosts.add(el.id); if (!RM) el.classList.add('new'); return; }
+    if (RM || !revealIO || seenPosts.has(el.id)) return;
+    el.classList.add('rv'); revealIO.observe(el);
+  });
+  newPost = '';
+  if (popRx) { const b = $('#post-' + popRx.id + ' [data-rxquick]'); if (b && !RM) { b.classList.add('pop'); if (popRx.k) flyRx(b.parentElement, popRx.k); } popRx = null; }
+  renderCommHero();
 }
+function flyRx(wrap, k){
+  [-26, 2, 28].forEach((dx, i) => { const f = document.createElement('span'); f.className = 'rx-ic rx-fly rx-' + k; f.setAttribute('aria-hidden', 'true'); f.style.setProperty('--dx', dx + 'px'); f.style.animationDelay = (i * 0.09) + 's'; f.innerHTML = RX[k].svg; wrap.appendChild(f); setTimeout(() => f.remove(), 1300); });
+}
+/* cartelera de la comunidad */
+const CAT_IMG = {Anuncios:'hero', Logros:'contenido', Preguntas:'comunica', 'Preséntate':'invictus', General:'marca'};
+const CM_ART = [['invictus', '50% 35%'], ['hero', '60% 30%'], ['comunica', '50% 28%'], ['contenido', '62% 35%']];
+let cmIdx = 0, cmTimer = null, cmHold = false;
+function cmShow(n){ const im = $('#cmImg'), a = CM_ART[n]; im.src = IMG[a[0]]; im.style.objectPosition = a[1]; im.classList.remove('enter'); if (!RM) { void im.offsetWidth; im.classList.add('enter'); } }
+function stopComm(){ clearInterval(cmTimer); cmTimer = null; }
+function enterComm(){
+  stopComm(); cmShow(cmIdx);
+  const cp = $('#cmCopy'); cp.classList.remove('swap'); if (!RM) { void cp.offsetWidth; cp.classList.add('swap'); }
+  countUp();
+  if (!RM && !cmHold) cmTimer = setInterval(() => { if (document.hidden) return; cmIdx = (cmIdx + 1) % CM_ART.length; cmShow(cmIdx); }, 7000);
+}
+function countUp(){
+  $$('#cmStats dd').forEach(dd => { const to = +dd.getAttribute('data-n'); if (RM || !to) { dd.textContent = to.toLocaleString('es-MX'); return; }
+    const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1100), v = Math.round(to * (1 - Math.pow(1 - k, 3))); dd.textContent = v.toLocaleString('es-MX'); if (k < 1) requestAnimationFrame(step); }; dd.textContent = '0'; requestAnimationFrame(step); });
+}
+function renderCommHero(){
+  const act = ranking(), all = S.posts, cmts = all.reduce((a, p) => a + commentCount(p), 0);
+  const faces = [member('rui')].concat(act.slice(0, 5)).filter(Boolean);
+  $('#cmFaces').innerHTML = faces.map((m, i) => '<span class="avatar' + avh(m.id) + '" style="animation-delay:' + (0.08 * i).toFixed(2) + 's">' + esc(initials(m.id === 'tu' ? 'Tú' : m.n)) + '</span>').join('') + (act.length > 5 ? '<span class="more">y ' + (act.length - 5) + ' más</span>' : '');
+  const st = [['Miembros activos', act.length], ['Publicaciones', all.length], ['Comentarios', cmts]];
+  const dl = $('#cmStats'), cur = $$('#cmStats dd');
+  if (cur.length === 3 && cur.every((d, i) => +d.getAttribute('data-n') === st[i][1])) {} else dl.innerHTML = st.map(x => '<div><dt>' + x[0] + '</dt><dd data-n="' + x[1] + '">' + x[1].toLocaleString('es-MX') + '</dd></div>').join('');
+  const top = all.slice().sort((a, b) => (commentCount(b) * 2 + rxCount(b)) - (commentCount(a) * 2 + rxCount(a)) || b.ts - a.ts).slice(0, 6), tr = $('#cmTop'), sl = tr.scrollLeft;
+  tr.innerHTML = top.map(p => { const a = member(p.by) || {n:'Miembro'}, im = postImg(p) || IMG[CAT_IMG[p.cat] || 'marca'], cc = commentCount(p), rc = rxCount(p);
+    return '<button class="nxc cm-tc" data-goto="' + p.id + '"><span class="art"><img src="' + im + '" alt=""><span class="art-b">' + (p.pinned ? 'Fijado' : esc(p.cat)) + '</span><span class="cm-q">' + esc(p.text || 'Compartió una imagen') + '</span></span><span class="cap"><b>' + esc(a.id === 'tu' ? 'Tú' : a.n) + '</b>' + cc + (cc === 1 ? ' comentario, ' : ' comentarios, ') + rc + (rc === 1 ? ' reacción' : ' reacciones') + '</span></button>'; }).join('');
+  tr.scrollLeft = sl;
+}
+$('#cmTop').addEventListener('click', e => {
+  const b = e.target.closest('[data-goto]'); if (!b) return; const id = b.getAttribute('data-goto');
+  pFilter = 'all'; $$('#pchips [data-pfilter]').forEach(x => x.setAttribute('aria-pressed', String(x.getAttribute('data-pfilter') === 'all')));
+  openComments[id] = true; seenPosts.add('post-' + id); renderFeed();
+  const el = $('#post-' + id); if (!el) return; el.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'start'});
+  const i = el.querySelector('.cform input[name=t]'); if (i) setTimeout(() => i.focus({preventScroll:true}), RM ? 0 : 500);
+});
+$('#cmWrite').addEventListener('click', () => { const t = $('#composerText'); t.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'center'}); setTimeout(() => t.focus({preventScroll:true}), RM ? 0 : 450); });
+$('#cmPause').addEventListener('click', e => { cmHold = !cmHold; const b = e.currentTarget; b.setAttribute('aria-pressed', String(cmHold)); b.textContent = cmHold ? 'Reanudar' : 'Pausar'; $('#view-comunidad .cm-bill').classList.toggle('hold', cmHold); if (cmHold) stopComm(); else if (currentView === 'comunidad') enterComm(); });
+$$('[data-ci]').forEach(im => { im.src = IMG[im.getAttribute('data-ci')]; });
 function findPost(id){ return S.posts.find(p => p.id === id); }
 function findComment(p, cid){ for (const c of p.comments) { if (c.id === cid) return {c, list:p.comments}; const r = c.replies.find(x => x.id === cid); if (r) return {c:r, list:c.replies}; } return null; }
 function react(p, k){
   p.rx = p.rx || {}; const cur = myRx(p);
   if (cur) p.rx[cur] = p.rx[cur].filter(x => x !== S.me);
   if (cur !== k) (p.rx[k] = p.rx[k] || []).push(S.me);
+  popRx = {id:p.id, k:cur !== k ? k : ''};
   save(); renderFeed(); renderHomeComm();
 }
 $('#feed').addEventListener('click', e => {
@@ -749,7 +807,7 @@ $('#feed').addEventListener('click', e => {
   else if (g('data-cdel')) { const [pid, cid] = g('data-cdel').split(':'), p = findPost(pid), f = findComment(p, cid); if (!confirm('¿Borrar este comentario?')) return; f.list.splice(f.list.indexOf(f.c), 1); save(); renderFeed(); renderHomeComm(); }
   else if (g('data-pin')) { const p = findPost(g('data-pin')); p.pinned = !p.pinned; save(); renderFeed(); renderHomeComm(); }
   else if (g('data-pdel')) { if (!confirm('¿Borrar esta publicación y sus comentarios?')) return; S.posts = S.posts.filter(p => p.id !== g('data-pdel')); save(); renderFeed(); renderHomeComm(); toast('Publicación borrada'); }
-  else if (g('data-zoom')) { const p = findPost(g('data-zoom')); openModal('<img class="zoomimg" src="' + p.img + '" alt="Imagen de la publicación">', true); }
+  else if (g('data-zoom')) { const p = findPost(g('data-zoom')); openModal('<img class="zoomimg" src="' + postImg(p) + '" alt="Imagen de la publicación">', true); }
 });
 $('#feed').addEventListener('keydown', e => { if (e.key === 'Escape') { $$('.rx-pick').forEach(x => x.hidden = true); } });
 document.addEventListener('click', e => { if (!e.target.closest('.rx-wrap')) $$('.rx-pick').forEach(x => x.hidden = true); });
@@ -784,7 +842,7 @@ $('#publishBtn').addEventListener('click', () => {
   const t = $('#composerText').value.trim();
   if (me().status !== 'activo' && !isAdmin()) { toast('Tu membresía no está activa: no puedes publicar por ahora'); return; }
   if (!t && !draftImg) { toast('Escribe algo o agrega una imagen para publicar'); $('#composerText').focus(); return; }
-  S.posts.push({id:uid('p'), cat:$('#composerCat').value, by:isAdmin() ? 'rui' : S.me, ts:Date.now(), text:t, img:draftImg, rx:{}, comments:[]});
+  newPost = uid('p'); S.posts.push({id:newPost, cat:$('#composerCat').value, by:isAdmin() ? 'rui' : S.me, ts:Date.now(), text:t, img:draftImg, rx:{}, comments:[]});
   $('#composerText').value = ''; draftImg = ''; $('#composerPreview').hidden = true; pFilter = 'all';
   $$('#pchips [data-pfilter]').forEach(x => x.setAttribute('aria-pressed', String(x.getAttribute('data-pfilter') === 'all')));
   if (!isAdmin()) me().pts += 10; save(); renderFeed(); renderHomeComm(); renderRole(); toast('¡Publicado!' + (isAdmin() ? '' : ' +10 pts para tu ranking'));
@@ -826,7 +884,7 @@ function renderLive(){
   $('#sched').innerHTML = SESSIONS.map(s => '<div class="scard' + (s === ns.s ? ' next' : '') + '"><span class="simg"><img src="' + IMG[s.img] + '" style="object-position:' + s.pos + '" alt=""><span class="art-b">' + (s === ns.s ? 'Próxima' : esc(s.label)) + '</span></span><div class="when">' + s.label + ', ' + s.hora + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.foco) + '</p><p class="llevar"><b>Qué llevar:</b> ' + esc(s.llevar) + '</p><button class="btn ' + (s === ns.s ? 'btn-zoom' : 'btn-ghost2') + ' sm" data-remind>' + (s === ns.s ? 'Anotarme' : 'Recordarme') + '</button></div>').join('');
   $('#homeLiveTitle').textContent = ns.s.label + ', ' + ns.s.hora + ' CDMX';
   $('#homeLiveDesc').textContent = ns.s.title + ', por Zoom.';
-  $('#commLive').innerHTML = '<p style="margin:0 0 4px"><strong>' + ns.s.label + ', ' + ns.s.hora + ' CDMX</strong></p><p class="muted sm" style="margin:0 0 13px">' + esc(ns.s.title) + ', por Zoom.</p>';
+  $('#commLive').innerHTML = '<span class="sc-img"><img src="' + IMG[ns.s.img] + '" style="object-position:' + ns.s.pos + '" alt=""><span class="art-b">' + esc(ns.s.short) + '</span></span><p style="margin:0 0 4px"><strong>' + ns.s.label + ', ' + ns.s.hora + ' CDMX</strong></p><p class="muted sm" style="margin:0 0 13px">' + esc(ns.s.title) + ', por Zoom.</p>';
   $('#repAdminBar').hidden = !adm;
   $('#repChips').innerHTML = [['all', 'Todas']].concat(SESSIONS.map(s => [String(s.dow), s.short])).map(c => '<button class="chip" data-repf="' + c[0] + '" aria-pressed="' + (repFilter === c[0]) + '">' + esc(c[1]) + '</button>').join('');
   const list = S.replays.filter(r => repFilter === 'all' || String(r.dow) === repFilter).sort((a, b) => b.date < a.date ? -1 : b.date > a.date ? 1 : 0);
