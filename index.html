@@ -451,15 +451,15 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
 .cm-q{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;color:var(--on-night);font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cm-tc .art{aspect-ratio:4/3}
 .cm-blk{padding-top:30px}
-.cm-cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.cm-cat{position:relative;display:block;aspect-ratio:16/10;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--night);color:var(--on-night);text-align:left;min-height:0;isolation:isolate;transition:transform .2s ease}
-.cm-cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s ease}
-.cm-cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--a-night-92),var(--a-night-0) 75%)}
-.cm-cat span{position:absolute;left:11px;bottom:9px;z-index:1;font-weight:800;font-size:15px}
-.cm-cat:hover{transform:translateY(-3px)}
-.cm-cat:hover img{opacity:1}
-.cm-cat[aria-pressed="true"] img{opacity:1}
-.cm-cat[aria-pressed="true"]::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:2;background:var(--red-bright)}
+.cm-tabs{display:flex;gap:8px;margin:0 0 16px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow-x:auto;scrollbar-width:none}
+.cm-tabs::-webkit-scrollbar{display:none}
+.cm-tab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:6px 16px 6px 7px;border:0;border-radius:11px;background:none;color:var(--ink);font-weight:800;font-size:14.5px;transition:background-color .2s ease,color .2s ease}
+.cm-ti{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:var(--c-fdf0e6);color:var(--accent);transition:background-color .2s ease,color .2s ease,transform .25s ease}
+.cm-ti svg{width:19px;height:19px}
+.cm-tab:hover{background:var(--c-fffaf5)}
+.cm-tab:hover .cm-ti{transform:translateY(-2px)}
+.cm-tab[aria-pressed="true"]{background:var(--night);color:var(--on-night)}
+.cm-tab[aria-pressed="true"] .cm-ti{background:var(--accent);color:var(--paper)}
 .sc-img{position:relative;display:block;margin:-20px -20px 16px;aspect-ratio:16/8;overflow:hidden;border-radius:16px 16px 0 0;background:var(--night)}
 .sc-img img{width:100%;height:100%;object-fit:cover}
 .sc-img .art-b{left:12px;right:auto;top:12px}
@@ -478,7 +478,6 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
 .rx-fly{position:absolute;left:14px;bottom:26px;z-index:5;pointer-events:none;animation:rxfly .95s ease-out forwards}
 .rx-fly svg{width:22px;height:22px}
 @keyframes rxfly{from{opacity:1;transform:translate3d(0,0,0) scale(.7)}to{opacity:0;transform:translate3d(var(--dx),-78px,0) scale(1.35)}}
-@media(max-width:980px){.cm-cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}}
 @media(max-width:640px){
   .cm-bill{padding-top:60px}
   .cm-art{width:100%;height:auto;aspect-ratio:4/3}
@@ -486,9 +485,9 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
   .cm-pause{bottom:20px}
   .cm-faces .avatar{width:40px;height:40px;font-size:14px}
   .cm-copy .nx-actions{flex-wrap:wrap}.cm-copy .nx-actions .btn{flex:1 1 auto}
-  .cm-cats{grid-auto-columns:128px}
+  .cm-tab{padding-right:12px;gap:8px}
 }
-@media (prefers-reduced-motion:reduce){.cm-kb,.cm-copy.swap .cm-faces .avatar,.post.new,.actbtn.pop .rx-ic{animation:none}.rx-fly{display:none}.js .post.rv{opacity:1;transform:none}.js .post.rv.in,.cm-cat,.cm-cat img{transition:none}}
+@media (prefers-reduced-motion:reduce){.cm-kb,.cm-copy.swap .cm-faces .avatar,.post.new,.actbtn.pop .rx-ic{animation:none}.rx-fly{display:none}.js .post.rv{opacity:1;transform:none}.js .post.rv.in,.cm-tab,.cm-ti{transition:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .muted{color:var(--muted)}
 .muted.sm,.sm.muted{font-size:13px}
@@ -923,6 +922,13 @@ html.out body{padding-bottom:0;background:var(--night)}
 <div class="wrap">
   <section class="blk cm-blk"><div class="comm-layout">
     <div>
+      <div class="cm-tabs" id="pchips" role="group" aria-label="Filtrar publicaciones">
+        <button class="cm-tab" data-pfilter="all" aria-pressed="true"><span class="cm-ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span>Todo</span></button>
+        <button class="cm-tab" data-pfilter="Anuncios" aria-pressed="false"><span class="cm-ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5v3a1 1 0 0 0 1 1h2l5 4V5.5l-5 4H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span>Anuncios</span></button>
+        <button class="cm-tab" data-pfilter="Logros" aria-pressed="false"><span class="cm-ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg></span><span>Logros</span></button>
+        <button class="cm-tab" data-pfilter="Preguntas" aria-pressed="false"><span class="cm-ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg></span><span>Preguntas</span></button>
+        <button class="cm-tab" data-pfilter="Preséntate" aria-pressed="false"><span class="cm-ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg></span><span>Preséntate</span></button>
+      </div>
       <div class="composer">
         <label for="composerText" style="font-weight:800;display:block;margin-bottom:9px">Comparte algo con la comunidad</label>
         <textarea id="composerText" placeholder="Preséntate, comparte un logro o haz una pregunta…"></textarea>
@@ -934,13 +940,6 @@ html.out body{padding-bottom:0;background:var(--night)}
           </select>
           <button class="btn btn-gold" id="publishBtn" style="min-height:46px;padding:10px 20px">Publicar</button>
         </div>
-      </div>
-      <div class="cm-cats" id="pchips" role="group" aria-label="Filtrar publicaciones">
-        <button class="cm-cat" data-pfilter="all" aria-pressed="true"><img data-ci="marca" src="data:," alt=""><span>Todo</span></button>
-        <button class="cm-cat" data-pfilter="Anuncios" aria-pressed="false"><img data-ci="hero" src="data:," alt=""><span>Anuncios</span></button>
-        <button class="cm-cat" data-pfilter="Logros" aria-pressed="false"><img data-ci="contenido" src="data:," alt=""><span>Logros</span></button>
-        <button class="cm-cat" data-pfilter="Preguntas" aria-pressed="false"><img data-ci="comunica" src="data:," alt=""><span>Preguntas</span></button>
-        <button class="cm-cat" data-pfilter="Preséntate" aria-pressed="false"><img data-ci="invictus" src="data:," alt=""><span>Preséntate</span></button>
       </div>
       <div id="feed"></div>
     </div>
