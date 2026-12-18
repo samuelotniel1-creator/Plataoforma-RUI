@@ -238,6 +238,25 @@ ${howto}
 ${plan}
 ${courses.map(courseBlock).join('\n')}
 ${finale}
+<script>
+/* Funde el degradado oscuro dentro de cada foto y la guarda en JPEG: sin transparencias
+   en el PDF (algunos visores las pintan rosas) y con un archivo mucho más ligero. */
+document.querySelectorAll('.bg').forEach(function(img){
+  var box = img.parentElement.getBoundingClientRect(), k = 1.7;
+  var W = Math.round(box.width * k), H = Math.round(box.height * k);
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d'), iw = img.naturalWidth, ih = img.naturalHeight;
+  var s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s;
+  var pos = (img.style.objectPosition || '50% 50%').split(' ').map(function(v){ return v === 'center' ? 0.5 : parseFloat(v) / 100; });
+  x.drawImage(img, (W - dw) * pos[0], (H - dh) * (pos[1] === undefined ? 0.5 : pos[1]), dw, dh);
+  var g = x.createLinearGradient(0, H, 0, 0);
+  g.addColorStop(0, 'rgb(18,9,11)'); g.addColorStop(0.08, 'rgb(18,9,11)'); g.addColorStop(0.34, 'rgba(18,9,11,.94)');
+  g.addColorStop(0.56, 'rgba(18,9,11,.6)'); g.addColorStop(0.78, 'rgba(18,9,11,0)'); g.addColorStop(1, 'rgba(18,9,11,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  img.src = cv.toDataURL('image/jpeg', 0.82); img.style.objectPosition = 'center';
+  img.parentElement.classList.add('baked');
+});
+</script>
 </body></html>`;
 fs.writeFileSync(out, doc);
 console.log('ok', courses.length, 'cursos', nLes, 'lecciones', nTaller, 'talleres', hm(total), '->', out);

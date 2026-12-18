@@ -1,7 +1,7 @@
 /* Guiones de grabación LEGADO: hoja carta, para leer en pantalla o impreso */
 :root{
   --night:#12090b; --night2:#1f0c11; --wine:#4a0e18; --accent:#9e2b3f; --red:#e0414a;
-  --gold:#c9a24b; --gold-soft:#f6ecd6; --cream:#f3e7d3; --cream-mute:#d2bcae; --paper:#fffcf7; --sheet:#ffffff;
+  --gold:#c9a24b; --gold-soft:#f6ecd6; --cream:#f3e7d3; --cream-mute:#d2bcae; --paper:#fffcf7; --sheet:#ffffff; --rule-night:#43302c;
   --ink:#2e1b20; --muted:#7d675f; --line:#e6d6c4; --gold-ink:#9a7425; --rose:#fbeae7; --wine-soft:#f4e4e6;
   --a-night-0:rgba(18,9,11,0); --a-night-60:rgba(18,9,11,.6); --a-night-92:rgba(18,9,11,.94);
   --display:"Playfair Display",Georgia,serif; --body:Manrope,Arial,sans-serif;
@@ -32,7 +32,7 @@ h1,h2,h3,p{margin:0}
 .big.sm{font-size:64pt;line-height:.95;text-transform:uppercase;margin:3mm 0 6mm}
 .divider h2{font-family:var(--display);font-weight:800;font-size:28pt;line-height:1.08;text-transform:uppercase;margin:0 0 4mm;max-width:160mm}
 .desc{font-size:12pt;color:var(--cream-mute);max-width:150mm;margin:0 0 9mm}
-.prep{margin-top:9mm;padding-top:6mm;border-top:1px solid var(--a-night-60);border-top-color:rgba(243,231,211,.25)}
+.prep{margin-top:9mm;padding-top:6mm;border-top:1px solid var(--rule-night)}
 .prep p{font-size:10.5pt;color:var(--cream);margin:0 0 2mm}
 .prep b{color:var(--gold)}
 
@@ -100,3 +100,4 @@ h1,h2,h3,p{margin:0}
 .flow ul li::marker{color:var(--gold)}
 .s3 p{font-size:10pt;font-weight:700}
 .file{font-family:Consolas,monospace;font-size:8pt;color:var(--muted);margin-top:2.5mm;text-align:right;word-break:break-all}
+.baked::after{display:none}
