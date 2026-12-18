@@ -446,10 +446,6 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
 .cm-faces .more{margin-left:14px;font-weight:800;font-size:14px;color:var(--on-night);text-shadow:0 1px 8px var(--night)}
 .cm-copy.swap .cm-faces .avatar{animation:cmface .5s cubic-bezier(.2,.8,.3,1.25) both}
 @keyframes cmface{from{opacity:0;transform:scale(.3) translateY(10px)}to{opacity:1;transform:none}}
-.cm-stats{display:flex;gap:34px;margin:24px 0 0}
-.cm-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0}
-.cm-stats dd{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(28px,2.6vw,38px);line-height:1;color:var(--on-night);font-variant-numeric:tabular-nums}
-.cm-stats dt{font-size:13.5px;font-weight:700;color:var(--on-night-muted);margin-top:5px}
 .cm-bill .nxc .cap{color:var(--on-night-muted)}
 .cm-bill .nxc .cap b{color:var(--on-night)}
 .cm-q{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;color:var(--on-night);font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -489,7 +485,6 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
   .cm-copy{min-height:0;margin-top:-96px;padding-bottom:72px}
   .cm-pause{bottom:20px}
   .cm-faces .avatar{width:40px;height:40px;font-size:14px}
-  .cm-stats{gap:20px}
   .cm-copy .nx-actions{flex-wrap:wrap}.cm-copy .nx-actions .btn{flex:1 1 auto}
   .cm-cats{grid-auto-columns:128px}
 }
@@ -921,7 +916,6 @@ html.out body{padding-bottom:0;background:var(--night)}
           <button class="btn btn-light" id="cmWrite"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg> Escribir a la comunidad</button>
           <button class="btn btn-dim" data-nav="envivo"><svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg> Ver mentorías</button>
         </div>
-        <dl class="cm-stats" id="cmStats"></dl>
       </div>
       <button class="nx-pause cm-pause" id="cmPause" aria-pressed="false">Pausar</button>
     </div>

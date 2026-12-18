@@ -755,20 +755,12 @@ function stopComm(){ clearInterval(cmTimer); cmTimer = null; }
 function enterComm(){
   stopComm(); cmShow(cmIdx);
   const cp = $('#cmCopy'); cp.classList.remove('swap'); if (!RM) { void cp.offsetWidth; cp.classList.add('swap'); }
-  countUp();
   if (!RM && !cmHold) cmTimer = setInterval(() => { if (document.hidden) return; cmIdx = (cmIdx + 1) % CM_ART.length; cmShow(cmIdx); }, 7000);
 }
-function countUp(){
-  $$('#cmStats dd').forEach(dd => { const to = +dd.getAttribute('data-n'); if (RM || !to) { dd.textContent = to.toLocaleString('es-MX'); return; }
-    const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1100), v = Math.round(to * (1 - Math.pow(1 - k, 3))); dd.textContent = v.toLocaleString('es-MX'); if (k < 1) requestAnimationFrame(step); }; dd.textContent = '0'; requestAnimationFrame(step); });
-}
 function renderCommHero(){
-  const act = ranking(), all = S.posts, cmts = all.reduce((a, p) => a + commentCount(p), 0);
+  const act = ranking();
   const faces = [member('rui')].concat(act.slice(0, 5)).filter(Boolean);
   $('#cmFaces').innerHTML = faces.map((m, i) => '<span class="avatar' + avh(m.id) + '" style="animation-delay:' + (0.08 * i).toFixed(2) + 's">' + esc(initials(m.id === 'tu' ? 'Tú' : m.n)) + '</span>').join('') + (act.length > 5 ? '<span class="more">y ' + (act.length - 5) + ' más</span>' : '');
-  const st = [['Miembros activos', act.length], ['Publicaciones', all.length], ['Comentarios', cmts]];
-  const dl = $('#cmStats'), cur = $$('#cmStats dd');
-  if (cur.length === 3 && cur.every((d, i) => +d.getAttribute('data-n') === st[i][1])) {} else dl.innerHTML = st.map(x => '<div><dt>' + x[0] + '</dt><dd data-n="' + x[1] + '">' + x[1].toLocaleString('es-MX') + '</dd></div>').join('');
 }
 $('#cmWrite').addEventListener('click', () => { const t = $('#composerText'); t.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'center'}); setTimeout(() => t.focus({preventScroll:true}), RM ? 0 : 450); });
 $('#cmPause').addEventListener('click', e => { cmHold = !cmHold; const b = e.currentTarget; b.setAttribute('aria-pressed', String(cmHold)); b.textContent = cmHold ? 'Reanudar' : 'Pausar'; $('#view-comunidad .cm-bill').classList.toggle('hold', cmHold); if (cmHold) stopComm(); else if (currentView === 'comunidad') enterComm(); });
