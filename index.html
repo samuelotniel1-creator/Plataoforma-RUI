@@ -562,6 +562,7 @@ body.is-admin .levelchip{background:var(--night);border-color:var(--night);color
 .adminbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--night);color:var(--on-night);border-radius:14px;padding:12px 16px;margin:0 0 14px}
 .adminbar p{margin:0;font-size:14px;color:var(--on-night-muted);flex:1 1 360px}
 .adminbar b{color:var(--on-night)}
+.adm-acts{display:flex;flex-wrap:wrap;gap:10px}
 .gcard{position:relative}
 .gcard .gopen{display:flex;flex-direction:column;flex:1;background:none;border:0;padding:0;text-align:left;color:inherit;width:100%}
 /* en esta foto Rui está a la izquierda: se acerca para dejarle lugar a la letra */
@@ -867,7 +868,7 @@ html.out body{padding-bottom:0;background:var(--night)}
 <!-- ============ AULA ============ -->
 <div class="view" id="view-aula"><div class="wrap">
   <div class="pagehead"><h2>El <i>Aula</i></h2><p class="sub">Seis pilares, L.E.G.A.D.O., más tu bienvenida. Cada curso trae sus videos por módulo y un cuaderno para descargar e imprimir. La plataforma recuerda dónde ibas.</p></div>
-  <div class="adminbar" id="aulaAdminBar" hidden><p><b>Modo administrador.</b> Ordena los cursos con las flechas, entra a “Editar” para cambiar módulos y lecciones, y sube cada video a Bunny desde ahí.</p><button class="btn btn-play sm" id="newCourseBtn">Nuevo curso</button></div>
+  <div class="adminbar" id="aulaAdminBar" hidden><p><b>Modo administrador.</b> Ordena los cursos con las flechas, entra a “Editar” para cambiar módulos y lecciones, y sube cada video a Bunny desde ahí.</p><div class="adm-acts"><a class="btn btn-light sm" href="academia/guiones-de-grabacion.pdf" target="_blank" rel="noopener"><svg class="i-ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9.5 15.5L12 18l2.5-2.5"/></svg> Guiones de grabación (PDF)</a><button class="btn btn-play sm" id="newCourseBtn">Nuevo curso</button></div></div>
   <div class="chips" id="aulaChips" role="group" aria-label="Filtros del aula"></div>
   <section class="blk"><div class="grid" id="aulaGrid"></div>
   <p id="aulaEmpty" style="display:none;color:var(--muted);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:14px">Ningún curso coincide con ese filtro o búsqueda.</p></section>
