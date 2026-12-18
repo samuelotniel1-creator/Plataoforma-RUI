@@ -437,7 +437,9 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
 .cm-art{width:66%;height:84%;overflow:hidden}
 .cm-kb{position:absolute;inset:0;animation:cmkb 24s ease-in-out infinite alternate;transform-origin:62% 38%}
 @keyframes cmkb{from{transform:scale(1)}to{transform:scale(1.1) translate3d(-1.5%,-1%,0)}}
-.cm-copy{min-height:420px;max-width:600px}
+.cm-copy{min-height:420px;max-width:600px;padding-bottom:56px}
+.cm-bill .wrap{position:relative}
+.cm-pause{position:absolute;right:20px;bottom:40px;z-index:3;background:var(--a-night-55)}
 .cm-copy h1{overflow-wrap:break-word;min-width:0}
 .cm-faces{display:flex;align-items:center;margin:0 0 18px;padding-left:10px}
 .cm-faces .avatar{width:46px;height:46px;font-size:15px;margin-left:-10px;box-shadow:0 0 0 3px var(--night)}
@@ -484,7 +486,8 @@ main .rowsec:nth-of-type(4) .nxc .cap b{color:var(--card2)}
 @media(max-width:640px){
   .cm-bill{padding-top:60px}
   .cm-art{width:100%;height:auto;aspect-ratio:4/3}
-  .cm-copy{min-height:0;margin-top:-96px}
+  .cm-copy{min-height:0;margin-top:-96px;padding-bottom:72px}
+  .cm-pause{bottom:20px}
   .cm-faces .avatar{width:40px;height:40px;font-size:14px}
   .cm-stats{gap:20px}
   .cm-copy .nx-actions{flex-wrap:wrap}.cm-copy .nx-actions .btn{flex:1 1 auto}
@@ -920,10 +923,7 @@ html.out body{padding-bottom:0;background:var(--night)}
         </div>
         <dl class="cm-stats" id="cmStats"></dl>
       </div>
-      <div class="nx-week">
-        <div class="nx-week-head"><h2>Lo más comentado</h2><button class="nx-pause" id="cmPause" aria-pressed="false">Pausar</button></div>
-        <div class="nx-track" id="cmTop"></div>
-      </div>
+      <button class="nx-pause cm-pause" id="cmPause" aria-pressed="false">Pausar</button>
     </div>
   </section>
 <div class="wrap">

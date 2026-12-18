@@ -748,7 +748,6 @@ function flyRx(wrap, k){
   [-26, 2, 28].forEach((dx, i) => { const f = document.createElement('span'); f.className = 'rx-ic rx-fly rx-' + k; f.setAttribute('aria-hidden', 'true'); f.style.setProperty('--dx', dx + 'px'); f.style.animationDelay = (i * 0.09) + 's'; f.innerHTML = RX[k].svg; wrap.appendChild(f); setTimeout(() => f.remove(), 1300); });
 }
 /* cartelera de la comunidad */
-const CAT_IMG = {Anuncios:'hero', Logros:'contenido', Preguntas:'comunica', 'Preséntate':'invictus', General:'marca'};
 const CM_ART = [['invictus', '50% 35%'], ['hero', '60% 30%'], ['comunica', '50% 28%'], ['contenido', '62% 35%']];
 let cmIdx = 0, cmTimer = null, cmHold = false;
 function cmShow(n){ const im = $('#cmImg'), a = CM_ART[n]; im.src = IMG[a[0]]; im.style.objectPosition = a[1]; im.classList.remove('enter'); if (!RM) { void im.offsetWidth; im.classList.add('enter'); } }
@@ -770,18 +769,7 @@ function renderCommHero(){
   const st = [['Miembros activos', act.length], ['Publicaciones', all.length], ['Comentarios', cmts]];
   const dl = $('#cmStats'), cur = $$('#cmStats dd');
   if (cur.length === 3 && cur.every((d, i) => +d.getAttribute('data-n') === st[i][1])) {} else dl.innerHTML = st.map(x => '<div><dt>' + x[0] + '</dt><dd data-n="' + x[1] + '">' + x[1].toLocaleString('es-MX') + '</dd></div>').join('');
-  const top = all.slice().sort((a, b) => (commentCount(b) * 2 + rxCount(b)) - (commentCount(a) * 2 + rxCount(a)) || b.ts - a.ts).slice(0, 6), tr = $('#cmTop'), sl = tr.scrollLeft;
-  tr.innerHTML = top.map(p => { const a = member(p.by) || {n:'Miembro'}, im = postImg(p) || IMG[CAT_IMG[p.cat] || 'marca'], cc = commentCount(p), rc = rxCount(p);
-    return '<button class="nxc cm-tc" data-goto="' + p.id + '"><span class="art"><img src="' + im + '" alt=""><span class="art-b">' + (p.pinned ? 'Fijado' : esc(p.cat)) + '</span><span class="cm-q">' + esc(p.text || 'Compartió una imagen') + '</span></span><span class="cap"><b>' + esc(a.id === 'tu' ? 'Tú' : a.n) + '</b>' + cc + (cc === 1 ? ' comentario, ' : ' comentarios, ') + rc + (rc === 1 ? ' reacción' : ' reacciones') + '</span></button>'; }).join('');
-  tr.scrollLeft = sl;
 }
-$('#cmTop').addEventListener('click', e => {
-  const b = e.target.closest('[data-goto]'); if (!b) return; const id = b.getAttribute('data-goto');
-  pFilter = 'all'; $$('#pchips [data-pfilter]').forEach(x => x.setAttribute('aria-pressed', String(x.getAttribute('data-pfilter') === 'all')));
-  openComments[id] = true; seenPosts.add('post-' + id); renderFeed();
-  const el = $('#post-' + id); if (!el) return; el.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'start'});
-  const i = el.querySelector('.cform input[name=t]'); if (i) setTimeout(() => i.focus({preventScroll:true}), RM ? 0 : 500);
-});
 $('#cmWrite').addEventListener('click', () => { const t = $('#composerText'); t.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'center'}); setTimeout(() => t.focus({preventScroll:true}), RM ? 0 : 450); });
 $('#cmPause').addEventListener('click', e => { cmHold = !cmHold; const b = e.currentTarget; b.setAttribute('aria-pressed', String(cmHold)); b.textContent = cmHold ? 'Reanudar' : 'Pausar'; $('#view-comunidad .cm-bill').classList.toggle('hold', cmHold); if (cmHold) stopComm(); else if (currentView === 'comunidad') enterComm(); });
 $$('[data-ci]').forEach(im => { im.src = IMG[im.getAttribute('data-ci')]; });
